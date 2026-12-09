@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var launcher = document.createElement('button');
   launcher.className = 'chat-launcher'; launcher.type = 'button';
   launcher.setAttribute('aria-expanded', 'false'); launcher.setAttribute('aria-controls', 'chat-panel');
-  launcher.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5C17.2467 21.5 21.5 17.2467 21.5 12C21.5 6.75329 17.2467 2.5 12 2.5C6.75329 2.5 2.5 6.75329 2.5 12C2.5 13.3377 2.66372 14.5604 3.1189 15.6954C3.81756 17.4374 3.68195 18.9241 2.5 20.5C3.86146 21.1644 5.86811 21.1419 7 20.0725C8.45323 20.9748 10.1636 21.5 12 21.5Z"/><path d="M12.2 12.0002H12M7.69961 11.9999H7.49961M16.6996 11.9999H16.4996M12.4 12.0002C12.4 12.2212 12.2209 12.4002 12 12.4002C11.7791 12.4002 11.6 12.2212 11.6 12.0002C11.6 11.7793 11.7791 11.6002 12 11.6002C12.2209 11.6002 12.4 11.7793 12.4 12.0002ZM7.89961 11.9999C7.89961 12.2208 7.72052 12.3999 7.49961 12.3999C7.2787 12.3999 7.09961 12.2208 7.09961 11.9999C7.09961 11.7789 7.2787 11.5999 7.49961 11.5999C7.72052 11.5999 7.89961 11.7789 7.89961 11.9999ZM16.8996 11.9999C16.8996 12.2208 16.7205 12.3999 16.4996 12.3999C16.2787 12.3999 16.0996 12.2208 16.0996 11.9999C16.0996 11.7789 16.2787 11.5999 16.4996 11.5999C16.7205 11.5999 16.8996 11.7789 16.8996 11.9999Z"/></svg>Ask for help';
+  launcher.innerHTML = ((D.chatIcons || {}).bubble || '') + 'Ask for help';
   var I = D.chatIcons || {};
   var langOpts = (D.langs || [['en', 'English']]).map(function (l) { return '<option value="' + l[0] + '">' + esc(l[1]) + '</option>'; }).join('');
   var scrim = document.createElement('div'); scrim.className = 'chat-scrim'; scrim.hidden = true;
@@ -46,7 +46,7 @@ document.addEventListener('DOMContentLoaded', function () {
     bar.className = 'assistant-bar'; bar.setAttribute('role', 'search'); bar.setAttribute('aria-label', 'Assistant');
     bar.innerHTML = '<label for="dock-q" class="visually-hidden">Search or ask MyGov anything</label>' +
       '<input id="dock-q" autocomplete="off" maxlength="300" placeholder="Search or ask MyGov anything">' +
-      '<button type="submit" class="dock-send" aria-label="Ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4V20M12 4L6 10M12 4L18 10"/></svg></button>';
+      '<button type="submit" class="dock-send" aria-label="Ask">' + ((D.chatIcons || {})['arrow-up'] || '') + '</button>';
     launcher.hidden = true;
     document.body.appendChild(bar);
     bar.addEventListener('submit', function (e) {

@@ -64,7 +64,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function render(app) {
     var svc = CS.service(app.service);
     var done = app.state === 'done';
-    var head = '<p class="track-back"><a href="track.html" id="track-again">Check another application</a></p>' +
+    var head = ''  +
       '<h1 id="result-title" tabindex="-1">' + esc(svc.name) + '</h1>' +
       '<p class="track-meta">' + CS.badge(app) + '<span>' + esc(app.ref) + '</span><span class="meta-sep" aria-hidden="true">·</span><span>' +
       (done ? 'Finished ' + CS.fmtDate(app.events[app.events.length - 1].date) : 'Expected by ' + CS.fmtDate(app.expected)) + '</span></p>';
@@ -82,16 +82,16 @@ document.addEventListener('DOMContentLoaded', function () {
     if (app.stage === 3 && app.collect) collect = '<div class="callout callout-info"><h2 class="h-small">Ready for collection</h2><p>' + esc(app.collect) + '</p></div>';
     else if (app.stage === 3) collect = '<div class="callout callout-info"><h2 class="h-small">Ready to download</h2><p>We’ve texted you a download link. It also works from your account.</p><button class="btn btn-secondary" type="button" id="dl">Download (demo)</button></div>';
     var details = unlocked[app.ref] ? detailsHtml(app) :
-      '<div class="details-link" id="details-box"><button class="btn-link" type="button" id="send-code">See the details you sent</button>' +
-      '<span class="hint">For your privacy, we text a code to ' + esc(CS.maskPhone(app.phone)) + ' first.</span></div>';
+      '<div class="card" id="details-box"><h3>Your details</h3><p>To protect your privacy, we only show the details in this application after you enter a code we send to ' + esc(CS.maskPhone(app.phone)) + '.</p>' +
+      '<button class="btn btn-secondary" type="button" id="send-code">Send me a code</button></div>';
     var demo = !done ? '<p class="demo-note">Demo only: <button class="btn-link" type="button" id="advance">' +
       (app.state === 'action' ? 'Send the missing item first to move on' : 'Simulate the next update from an officer') + '</button></p>' : '';
     return '<div class="track-result">' + head + action + collect +
-      '<h2>Progress</h2>' + CS.timeline(app) + details +
+      '<h2>Progress</h2>' + CS.timeline(app) +
       '<div class="track-actions"><button class="btn btn-secondary" type="button" id="sms-on">Get text updates</button>' +
       '<button class="btn btn-secondary" type="button" data-open-chat>Ask about this application</button></div>' +
 
-      demo + '</div>';
+      demo + details + '</div>';
   }
   function detailsHtml(app) {
     var rows = Object.keys(app.details || {}).map(function (k) { return '<div><dt>' + esc(k) + '</dt><dd class="value">' + esc(app.details[k]) + '</dd></div>'; }).join('');
@@ -146,7 +146,6 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   function codeStep(app, err) {
     var box = document.getElementById('details-box'), code = box.getAttribute('data-code') || CS.newCode();
-    box.className = 'card details-open';
     box.setAttribute('data-code', code);
     box.innerHTML = '<h3>Enter the code</h3><p>We’ve sent a 6-number code to ' + esc(CS.maskPhone(app.phone)) + '.</p>' +
       '<p class="demo-note">Demo only: your code is <strong>' + code + '</strong>.</p>' +

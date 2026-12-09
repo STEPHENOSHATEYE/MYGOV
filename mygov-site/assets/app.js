@@ -4,16 +4,11 @@
   var D = window.CS_DATA;
   var KEY = 'cs.apps.v1';
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-  var ICON = { // Hugeicons free set (Stroke Rounded), MIT
-    check: "<path d=\"M5 14.5C5 14.5 6.5 14.5 8.5 18C8.5 18 14.0588 8.83333 19 7\"/>",
-    clock: "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 8V12L14 14\"/>",
-    alert: "<path d=\"M13.9248 21H10.0752C5.44476 21 3.12955 21 2.27636 19.4939C1.42317 17.9879 2.60736 15.9914 4.97574 11.9985L6.90057 8.75333C9.17559 4.91778 10.3131 3 12 3C13.6869 3 14.8244 4.91777 17.0994 8.75332L19.0243 11.9985C21.3926 15.9914 22.5768 17.9879 21.7236 19.4939C20.8704 21 18.5552 21 13.9248 21Z\"/><path d=\"M12 9V13\"/><path d=\"M12.125 16.75H12M12.25 16.75C12.25 16.8881 12.1381 17 12 17C11.8619 17 11.75 16.8881 11.75 16.75C11.75 16.6119 11.8619 16.5 12 16.5C12.1381 16.5 12.25 16.6119 12.25 16.75Z\"/>",
-    dot: "<circle cx=\"12\" cy=\"12\" r=\"10\"/>",
-    bell: "<path d=\"M15.5 18C15.5 19.933 13.933 21.5 12 21.5C10.067 21.5 8.5 19.933 8.5 18\"/><path d=\"M19.2311 18H4.76887C3.79195 18 3 17.208 3 16.2311C3 15.762 3.18636 15.3121 3.51809 14.9803L4.12132 14.3771C4.68393 13.8145 5 13.0514 5 12.2558V9.5C5 5.63401 8.13401 2.5 12 2.5C15.866 2.5 19 5.634 19 9.5V12.2558C19 13.0514 19.3161 13.8145 19.8787 14.3771L20.4819 14.9803C20.8136 15.3121 21 15.762 21 16.2311C21 17.208 20.208 18 19.2311 18Z\"/>"
-  };
-
+  /* All icons are Hugeicons (free, Stroke Rounded, MIT), generated into data.js by build.py */
+  var ICON = { check: 'tick', clock: 'clock1', alert: 'alert2', dot: 'circle', bell: 'bell2' };
   function svg(name) {
-    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + ICON[name] + '</svg>';
+    var I = (D && D.chatIcons) || {};
+    return I[ICON[name] || name] || '';
   }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -77,22 +72,22 @@
     var s = status(app);
     return '<span class="badge ' + s.cls + '">' + svg(s.icon) + esc(s.label) + '</span>';
   }
+  /* Application progress, using the NDS Stepper (vertical). Icons are Hugeicons. */
   function timeline(app) {
-    var html = '<ol class="timeline">';
+    var html = '<ol class="nds-stepper nds-stepper--vertical" aria-label="Progress">';
     D.stages.forEach(function (name, i) {
       var ev = null;
       (app.events || []).forEach(function (e) { if (e.stage === i) ev = e; });
-      var cls = 'todo', ic = 'dot', state = 'Not started';
-      if (i < app.stage || (i === app.stage && app.state === 'done')) { cls = 'done'; ic = 'check'; state = 'Done'; }
-      else if (i === app.stage && app.state === 'action') { cls = 'action'; ic = 'alert'; state = 'Action needed'; }
-      else if (i === app.stage) { cls = 'current'; ic = 'clock'; state = 'In progress'; }
+      var kind = 'upcoming', sr = 'Not started: ', marker = '<span class="nds-stepper__number">' + (i + 1) + '</span>';
+      if (i < app.stage || (i === app.stage && app.state === 'done')) { kind = 'complete'; sr = 'Completed: '; marker = svg('check').replace('<svg', '<svg class="nds-stepper__icon"'); }
+      else if (i === app.stage && app.state === 'action') { kind = 'error'; sr = 'Action needed: '; marker = svg('alert').replace('<svg', '<svg class="nds-stepper__icon"'); }
+      else if (i === app.stage) { kind = 'current'; sr = 'In progress: '; }
+      var now = kind === 'current' || kind === 'error';
       var label = name === 'Ready' ? (app.collect ? 'Ready for collection' : 'Ready to download') : name;
-      /* Keep it calm: finished steps show only a date; the step you're on says what's happening. */
-      var now = cls === 'current' || cls === 'action';
-      html += '<li class="' + cls + '"><span class="dot">' + svg(ic) + '</span><strong>' + esc(label) + '</strong>' +
-        (now ? '<span class="state">' + state + '</span>' : '<span class="visually-hidden">: ' + state + '</span>') +
-        (ev ? '<div class="when">' + fmtDate(ev.date) + (now ? ' · ' + esc(ev.text) : '') + '</div>' : '') +
-        '</li>';
+      var desc = ev ? fmtDate(ev.date) + (now ? ' · ' + esc(ev.text) : '') : '';
+      html += '<li class="nds-stepper__step nds-stepper__step--' + kind + '"' + (now ? ' aria-current="step"' : '') + '><span class="visually-hidden">' + sr + '</span>' +
+        '<div class="nds-stepper__marker-column"><span class="nds-stepper__marker" aria-hidden="true">' + marker + '</span><span class="nds-stepper__connector" aria-hidden="true"></span></div>' +
+        '<span class="nds-stepper__text"><span class="nds-stepper__label">' + esc(label) + '</span>' + (desc ? '<span class="nds-stepper__description">' + desc + '</span>' : '') + '</span></li>';
     });
     return html + '</ol>';
   }

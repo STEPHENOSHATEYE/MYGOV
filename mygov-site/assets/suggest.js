@@ -104,10 +104,10 @@ CS.suggest = function (input, opts) {
     head.hidden = items.length === 1;
     list.innerHTML = items.map(function (it, i) {
       if (it.ask !== undefined) return '<li role="option" id="' + id + '-' + i + '" class="suggest-ask" aria-selected="false">' +
-        '<span class="suggest-ico ask" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>' +
+        '<span class="suggest-ico ask" aria-hidden="true">' + ((CS.data.chatIcons || {}).sparkles || '') + '</span>' +
         '<span class="suggest-body"><span class="suggest-title">Ask the assistant: “' + esc(it.ask) + '”</span><span class="suggest-hint">Opens the chat with your question</span></span>' +
         (opts.dock ? '<kbd aria-hidden="true">Enter</kbd>' : '') + '</li>';
-      var svg = it.icon === 'track' ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>' : (ic[it.icon] || '');
+      var svg = it.icon === 'track' ? ((CS.data.chatIcons || {}).clock1 || '') : (ic[it.icon] || '');
       return '<li role="option" id="' + id + '-' + i + '" aria-selected="false"><span class="suggest-ico" aria-hidden="true">' + svg + '</span>' +
         '<span class="suggest-body"><span class="suggest-title">' + esc(it.title) + '</span><span class="suggest-hint">' + esc(it.hint) + '</span></span>' +
         (it.tag === undefined ? '' : it.tag ? '<span class="badge-tag warn">Account needed</span>' : '<span class="badge-tag ok">No account needed</span>') + '</li>';
