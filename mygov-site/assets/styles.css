@@ -1259,3 +1259,7 @@ html.chat-is-open { overflow: hidden; }
 .timeline li.todo strong { color: var(--secondary); font-weight: 500; }
 .track-actions { margin: 28px 0 24px; }
 .track-result #details-box { margin-top: 8px; }
+.details-link { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 4px 0 0; }
+.details-link .btn-link { min-height: 44px; font-weight: 600; }
+.details-link .hint { margin: 0; font-size: .875rem; }
+.track-result .details-open { margin-top: 8px; }
