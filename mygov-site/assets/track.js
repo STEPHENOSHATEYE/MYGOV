@@ -65,9 +65,9 @@ document.addEventListener('DOMContentLoaded', function () {
     var svc = CS.service(app.service);
     var done = app.state === 'done';
     var head = '<p class="track-back"><a href="track.html" id="track-again">Check another application</a></p>' +
-      '<p class="eyebrow">Track an application</p><h1 id="result-title" tabindex="-1">' + esc(svc.name) + '</h1>' +
-      '<p class="track-meta"><span>Reference <strong>' + esc(app.ref) + '</strong></span><span class="meta-sep" aria-hidden="true">·</span><span>Sent ' + CS.fmtDate(app.submitted) + '</span>' + CS.badge(app) + '</p>' +
-      '<p class="track-expect">' + (done ? 'Finished on ' + CS.fmtDate(app.events[app.events.length - 1].date) : 'We expect to finish by <strong>' + CS.fmtDate(app.expected) + '</strong>') + '.</p>';
+      '<h1 id="result-title" tabindex="-1">' + esc(svc.name) + '</h1>' +
+      '<p class="track-meta">' + CS.badge(app) + '<span>' + esc(app.ref) + '</span><span class="meta-sep" aria-hidden="true">·</span><span>' +
+      (done ? 'Finished ' + CS.fmtDate(app.events[app.events.length - 1].date) : 'Expected by ' + CS.fmtDate(app.expected)) + '</span></p>';
     var action = '';
     if (app.state === 'action' && app.query) {
       action = '<div class="callout callout-action" id="query-box"><h2 class="h-small">One thing needs fixing before we can continue</h2>' +
@@ -90,7 +90,7 @@ document.addEventListener('DOMContentLoaded', function () {
       '<h2>Progress</h2>' + CS.timeline(app) +
       '<div class="track-actions"><button class="btn btn-secondary" type="button" id="sms-on">Get text updates</button>' +
       '<button class="btn btn-secondary" type="button" data-open-chat>Ask about this application</button></div>' +
-      '<p class="hint">Or <a href="support.html?type=enquiry&ref=' + encodeURIComponent(app.ref) + '">send us an enquiry</a> with your reference number. Status is shown in words and icons, not only colour.</p>' +
+
       demo + details + '</div>';
   }
   function detailsHtml(app) {

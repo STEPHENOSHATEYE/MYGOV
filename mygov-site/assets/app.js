@@ -87,9 +87,11 @@
       else if (i === app.stage && app.state === 'action') { cls = 'action'; ic = 'alert'; state = 'Action needed'; }
       else if (i === app.stage) { cls = 'current'; ic = 'clock'; state = 'In progress'; }
       var label = name === 'Ready' ? (app.collect ? 'Ready for collection' : 'Ready to download') : name;
+      /* Keep it calm: finished steps show only a date; the step you're on says what's happening. */
+      var now = cls === 'current' || cls === 'action';
       html += '<li class="' + cls + '"><span class="dot">' + svg(ic) + '</span><strong>' + esc(label) + '</strong>' +
-        '<span class="state">' + state + '</span>' +
-        (ev ? '<div><span class="when">' + fmtDate(ev.date) + '</span> · ' + esc(ev.text) + '</div>' : (cls === 'todo' ? '<div class="when">' + esc(D.stageHints[i]) + '</div>' : '')) +
+        (now ? '<span class="state">' + state + '</span>' : '<span class="visually-hidden">: ' + state + '</span>') +
+        (ev ? '<div class="when">' + fmtDate(ev.date) + (now ? ' · ' + esc(ev.text) : '') + '</div>' : '') +
         '</li>';
     });
     return html + '</ol>';

@@ -1251,3 +1251,11 @@ html.chat-is-open { overflow: hidden; }
   .msg-user { max-width: 85%; }
 }
 @media (min-width: 1024px) { .chat-chips { flex-wrap: wrap; overflow: visible; } }
+/* Calmer track result */
+.track-result h1 { margin-bottom: 8px; }
+.track-meta { margin: 0 0 28px; font-size: .9375rem; }
+.track-meta .badge { margin-right: 4px; }
+.timeline li .when { font-size: .875rem; color: var(--secondary); }
+.timeline li.todo strong { color: var(--secondary); font-weight: 500; }
+.track-actions { margin: 28px 0 24px; }
+.track-result #details-box { margin-top: 8px; }
