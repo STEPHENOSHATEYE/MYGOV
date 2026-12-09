@@ -878,3 +878,9 @@ h2 { font-weight: 700; letter-spacing: -.01em; }
 .track-sms { margin: 0; align-self: center; }
 .track-result .demo-note { margin: 16px 0 32px; }
 @media (max-width: 600px) { .meta-sep { display: none; } .track-meta { flex-direction: column; align-items: flex-start; gap: 4px; } }
+
+/* NDS tertiary button and the "See all services" pill (Figma) */
+.btn-tertiary { background: transparent; color: var(--green); border-color: transparent; text-decoration: none; }
+.btn-tertiary:hover { background: var(--tint); color: var(--green-deep); text-decoration: underline; }
+.see-all-inner { display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 4px 8px; padding: 6px 6px 6px 20px; background: #F7F7F7; border: 1px solid var(--border-default); border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+.see-all-pill .see-all-inner a { font-weight: 600; padding: 0 12px; }
