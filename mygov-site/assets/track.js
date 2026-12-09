@@ -91,7 +91,7 @@ document.addEventListener('DOMContentLoaded', function () {
       '<div class="track-actions"><button class="btn btn-secondary" type="button" id="sms-on">Get text updates</button>' +
       '<button class="btn btn-secondary" type="button" data-open-chat>Ask about this application</button></div>' +
 
-      demo + details + '</div>';
+      demo + '</div>';
   }
   function detailsHtml(app) {
     var rows = Object.keys(app.details || {}).map(function (k) { return '<div><dt>' + esc(k) + '</dt><dd class="value">' + esc(app.details[k]) + '</dd></div>'; }).join('');

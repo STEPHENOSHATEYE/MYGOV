@@ -221,7 +221,7 @@ document.addEventListener('DOMContentLoaded', function () {
     else if (app.stage === 3 && app.collect) h += '<p>' + esc(app.collect) + '</p>';
     else if (app.state !== 'done') h += '<p>You should hear from us by ' + CS.fmtDate(app.expected) + '.</p>';
     h += '<p><a href="track.html?ref=' + encodeURIComponent(app.ref) + '">Open the full tracking page</a>' + (app.state === 'action' ? ' to send the missing item.' : '.') + '</p>';
-    h += '<p class="hint" style="margin:6px 0 0;font-size:.8125rem">I don’t show personal details here. Use the tracking page and a one-time code for those.</p>';
+    h += '<p class="hint" style="margin:6px 0 0;font-size:.8125rem">I only show the status here, never personal details.</p>';
     return h;
   }
 
