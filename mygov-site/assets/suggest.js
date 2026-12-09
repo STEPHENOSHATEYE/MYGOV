@@ -6,7 +6,7 @@
 'use strict';
 var CS = window.CS = window.CS || {};
 
-var STOP = ['a', 'an', 'the', 'my', 'i', 'to', 'for', 'of', 'and', 'or', 'in', 'on', 'how', 'do', 'can', 'what', 'where', 'need', 'want', 'get', 'is', 'me', 'please', 'new', 'apply'];
+var STOP = ['a', 'an', 'the', 'my', 'i', 'to', 'for', 'of', 'and', 'or', 'in', 'on', 'how', 'do', 'can', 'what', 'where', 'need', 'want', 'get', 'is', 'me', 'please', 'apply', 'it', 'this', 'that', 'much', 'many', 'long', 'does', 'take', 'takes', 'cost', 'costs', 'price', 'pay', 'when', 'where', 'who', 'why', 'which', 'from', 'with', 'your', 'you', 'will', 'are', 'be', 'am', 'about', 'documents', 'document', 'required', 'bring', 'time', 'days', 'eligible', 'qualify', 'there', 'what', 'some', 'any', 'help'];
 /* Everyday words and local terms mapped to words the services use. */
 var SYN = {
   license: 'licence', licens: 'licence', lisence: 'licence', driving: 'driver', drivers: 'driver', car: 'vehicle', motor: 'vehicle', plate: 'vehicle',
@@ -25,7 +25,9 @@ var REF = /\b([a-z]{2,3})-?(\d{4})-?(\d{3,6})\b/i;
 function norm(t) {
   return (t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, '');
 }
-function words(t) { return norm(t).split(/[^a-z0-9]+/).filter(function (w) { return w && STOP.indexOf(w) < 0; }); }
+var PHRASES = [[/\bland (licen[cs]e|paper|papers|document|documents|cert|certificate)\b/g, 'land title'], [/\bc of o\b|\bcofo\b/g, 'land title'], [/\bbirth (paper|papers|cert)\b/g, 'birth certificate'], [/\bdriving (licen[cs]e)\b/g, 'driver licence']];
+function phrases(t) { PHRASES.forEach(function (p) { t = t.replace(p[0], p[1]); }); return t; }
+function words(t) { return phrases(norm(t)).split(/[^a-z0-9]+/).filter(function (w) { return w && STOP.indexOf(w) < 0; }); }
 function near(a, b) { /* edit distance with an early exit */
   if (Math.abs(a.length - b.length) > 2) return 3;
   var prev = [], cur, i, j;

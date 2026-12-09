@@ -225,6 +225,7 @@
     function applyLang(l) {
       [].forEach.call(document.querySelectorAll('[data-lang]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === l)); });
       [].forEach.call(document.querySelectorAll('[data-lang-code]'), function (c) { c.textContent = l.toUpperCase(); });
+      [].forEach.call(document.querySelectorAll('select[data-lang-select]'), function (sel) { sel.value = l; });
       var note = document.getElementById('lang-note');
       if (note) {
         note.hidden = l === 'en';
@@ -232,6 +233,11 @@
       }
     }
     applyLang(lang());
+    document.addEventListener('change', function (e) {
+      if (!e.target.matches || !e.target.matches('select[data-lang-select]')) return;
+      try { localStorage.setItem('cs.lang', e.target.value); } catch (er) { /* blocked */ }
+      applyLang(e.target.value);
+    });
     document.addEventListener('click', function (e) {
       var b = e.target.closest('[data-lang]'); if (!b) return;
       var l = b.getAttribute('data-lang');

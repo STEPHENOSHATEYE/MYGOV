@@ -94,6 +94,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function ask(text) { add('user', text); setTimeout(function () { reply(text); }, 250); }
 
   function findService(t) {
+    if (CS.findServices) { var hit = CS.findServices(t, 1)[0]; return hit || null; }
     var best = null, bestScore = 0, words = t.split(/[^a-z0-9’']+/).filter(function (w) { return w.length > 2; });
     var SYN = { license: 'licence', driving: 'driver', baby: 'birth', newborn: 'birth', tin: 'taxpayer', wedding: 'marriage', plot: 'land', company: 'company', shop: 'business' };
     D.services.forEach(function (s) {
@@ -156,7 +157,7 @@ document.addEventListener('DOMContentLoaded', function () {
         h = '<p>The fee for ' + esc(svc.short.toLowerCase()) + ' is <strong>' + esc(svc.feeText) + '</strong>.' + ' You pay online by card, transfer or at a bank.</p>';
       } else if (/how long|days|when|time/.test(t)) {
         h = '<p>' + esc(svc.short) + ' takes <strong>' + esc(svc.timeText.toLowerCase()) + '</strong> after you apply. Applying takes about ' + svc.minutes + ' minutes.</p>';
-      } else if (/who can|eligible|qualify|can i/.test(t)) {
+      } else if (/who can|eligib|qualify|can i apply|am i allowed/.test(t)) {
         h = '<p>You can apply if:</p><ul>' + svc.eligibility.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>';
       } else {
         h = '<p>The service you need is <strong>' + esc(svc.name) + '</strong>. ' + esc(svc.summary) + '</p><p>Fee: ' + esc(svc.feeText) + ' · Takes ' + esc(svc.timeText.toLowerCase()) + ' · ' + (svc.account ? 'Account needed' : 'No account needed') + '.</p>';
