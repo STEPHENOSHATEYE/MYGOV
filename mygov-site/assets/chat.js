@@ -11,16 +11,35 @@ document.addEventListener('DOMContentLoaded', function () {
   launcher.className = 'chat-launcher'; launcher.type = 'button';
   launcher.setAttribute('aria-expanded', 'false'); launcher.setAttribute('aria-controls', 'chat-panel');
   launcher.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5C17.2467 21.5 21.5 17.2467 21.5 12C21.5 6.75329 17.2467 2.5 12 2.5C6.75329 2.5 2.5 6.75329 2.5 12C2.5 13.3377 2.66372 14.5604 3.1189 15.6954C3.81756 17.4374 3.68195 18.9241 2.5 20.5C3.86146 21.1644 5.86811 21.1419 7 20.0725C8.45323 20.9748 10.1636 21.5 12 21.5Z"/><path d="M12.2 12.0002H12M7.69961 11.9999H7.49961M16.6996 11.9999H16.4996M12.4 12.0002C12.4 12.2212 12.2209 12.4002 12 12.4002C11.7791 12.4002 11.6 12.2212 11.6 12.0002C11.6 11.7793 11.7791 11.6002 12 11.6002C12.2209 11.6002 12.4 11.7793 12.4 12.0002ZM7.89961 11.9999C7.89961 12.2208 7.72052 12.3999 7.49961 12.3999C7.2787 12.3999 7.09961 12.2208 7.09961 11.9999C7.09961 11.7789 7.2787 11.5999 7.49961 11.5999C7.72052 11.5999 7.89961 11.7789 7.89961 11.9999ZM16.8996 11.9999C16.8996 12.2208 16.7205 12.3999 16.4996 12.3999C16.2787 12.3999 16.0996 12.2208 16.0996 11.9999C16.0996 11.7789 16.2787 11.5999 16.4996 11.5999C16.7205 11.5999 16.8996 11.7789 16.8996 11.9999Z"/></svg>Ask for help';
+  var I = D.chatIcons || {};
+  var langOpts = (D.langs || [['en', 'English']]).map(function (l) { return '<option value="' + l[0] + '">' + esc(l[1]) + '</option>'; }).join('');
+  var scrim = document.createElement('div'); scrim.className = 'chat-scrim'; scrim.hidden = true;
   var panel = document.createElement('section');
   panel.className = 'chat-panel'; panel.id = 'chat-panel';
-  panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-labelledby', 'chat-title');
-  panel.innerHTML = '<div class="chat-head"><div><h2 id="chat-title">Assistant</h2><p>Answers from this website. Not a person.</p></div>' +
-    '<button class="chat-close" type="button" aria-label="Close the assistant">×</button></div>' +
-    '<div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-relevant="additions"></div>' +
-    '<div class="chat-chips" id="chat-chips"></div>' +
-    '<form class="chat-form" id="chat-form" autocomplete="off"><label for="chat-input" class="visually-hidden">Type your question</label>' +
-    '<input class="input" id="chat-input" placeholder="Type your question" maxlength="300"><button class="btn btn-primary" type="submit">Send</button></form>' +
-    '<p class="chat-safety">Don’t type bank details, card numbers or your NIN here.</p>';
+  panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'true'); panel.setAttribute('aria-labelledby', 'chat-title');
+  var logo = '<span class="ai-logo" aria-hidden="true">' + (I.sparkles || '') + '</span>';
+  panel.innerHTML =
+    '<aside class="chat-side" id="chat-side" aria-label="Your chats">' +
+      '<div class="chat-brand">' + logo + '<div><p class="chat-brand-name">MyGov Assistant</p><p class="chat-brand-sub">Your personal assistant</p></div></div>' +
+      '<button class="btn btn-primary chat-new" type="button" id="chat-new">' + (I.add || '') + 'New chat</button>' +
+      '<div class="chat-find">' + (I.search2 || '') + '<label for="chat-find" class="visually-hidden">Search chats</label><input id="chat-find" type="search" placeholder="Search chats" autocomplete="off"></div>' +
+      '<nav class="chat-history" id="chat-history" aria-label="Past chats"></nav>' +
+      '<div class="chat-side-foot"><p>Chats are saved on this device only. No one else can see them.</p><button class="btn-link" type="button" id="chat-clear">Clear all chats</button></div>' +
+    '</aside>' +
+    '<div class="chat-main">' +
+      '<div class="chat-top"><button class="chat-icon-btn chat-menu" type="button" aria-label="Show past chats" aria-expanded="false" aria-controls="chat-side">' + (I.menu || '') + '</button>' +
+        '<span class="chat-top-logo">' + logo + '</span><div class="chat-top-text"><p class="chat-brand-name">MyGov Assistant</p><h2 id="chat-title">New chat</h2></div>' +
+        '<button class="chat-icon-btn chat-close" type="button" aria-label="Close the assistant">' + (I.close || '×') + '</button></div>' +
+      '<div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-relevant="additions"></div>' +
+      '<div class="chat-compose"><div class="chat-chips" id="chat-chips"></div>' +
+        '<form class="chat-box" id="chat-form" autocomplete="off"><label for="chat-input" class="visually-hidden">Ask a question</label>' +
+          '<textarea id="chat-input" rows="1" maxlength="300" placeholder="Ask a follow-up…"></textarea>' +
+          '<div class="ask-row"><span class="ask-lang">' + (I.globe2 || '') + '<label for="chat-lang" class="visually-hidden">Language</label><select id="chat-lang" data-lang-select>' + langOpts + '</select>' + (I['chev-down'] || '').replace('<svg', '<svg class="ask-chev"') + '</span>' +
+          '<span class="chat-tools"><button class="chat-icon-btn chat-mic" type="button" aria-label="Speak your question" hidden>' + (I.mic || '') + '</button>' +
+          '<button class="ask-send" type="submit" aria-label="Send">' + (I['arrow-up'] || '') + '</button></span></div></form>' +
+        '<p class="chat-safety">MyGov assistant can make mistakes. Check important details with the office. Don’t share your NIN or passwords in chat.</p></div>' +
+    '</div>';
+  try { panel.querySelector('#chat-lang').value = localStorage.getItem('cs.lang') || 'en'; } catch (e) { /* blocked */ }
   var bar = null;
   if (docked) {
     bar = document.createElement('form');
@@ -46,50 +65,139 @@ document.addEventListener('DOMContentLoaded', function () {
       }).observe(anchor);
     }
   }
-  document.body.appendChild(launcher); document.body.appendChild(panel);
+  document.body.appendChild(launcher); document.body.appendChild(scrim); document.body.appendChild(panel);
   var log = panel.querySelector('#chat-log'), chips = panel.querySelector('#chat-chips'), input = panel.querySelector('#chat-input');
-  var started = false;
+  var side = panel.querySelector('#chat-side'), menuBtn = panel.querySelector('.chat-menu'), title = panel.querySelector('#chat-title');
+  var historyNav = panel.querySelector('#chat-history'), findInput = panel.querySelector('#chat-find'), send = panel.querySelector('.ask-send');
+  var started = false, chats = [], cur = null;
+  try { chats = JSON.parse(localStorage.getItem('cs.chats') || '[]'); } catch (e) { chats = []; }
+  function save() { try { localStorage.setItem('cs.chats', JSON.stringify(chats.slice(0, 30))); } catch (e) { /* blocked or full */ } }
 
   function open(from) {
     opener = from || launcher;
-    panel.classList.add('open'); launcher.setAttribute('aria-expanded', 'true'); launcher.hidden = true;
+    panel.classList.add('open'); scrim.hidden = false; document.documentElement.classList.add('chat-is-open');
+    launcher.setAttribute('aria-expanded', 'true'); launcher.hidden = true;
     if (bar) bar.hidden = true;
-    if (!started) { started = true; greet(); }
-    input.focus();
+    if (!started) { started = true; newChat(); }
+    renderHistory(); input.focus();
   }
   function close() {
-    panel.classList.remove('open'); launcher.setAttribute('aria-expanded', 'false');
+    panel.classList.remove('open'); scrim.hidden = true; document.documentElement.classList.remove('chat-is-open'); toggleSide(false);
+    launcher.setAttribute('aria-expanded', 'false');
     if (bar) bar.hidden = false; else launcher.hidden = false;
     (opener && document.body.contains(opener) && !opener.closest('[hidden]') ? opener : (bar ? bar.querySelector('input') : launcher)).focus();
+  }
+  function toggleSide(show) {
+    side.classList.toggle('show', show); menuBtn.setAttribute('aria-expanded', String(show));
+    if (show) setTimeout(function () { panel.querySelector('#chat-new').focus(); }, 30);
   }
   launcher.addEventListener('click', function () { open(launcher); });
   CS.openChat = function (text, from) { open(from); if (text) ask(text); };
   panel.querySelector('.chat-close').addEventListener('click', close);
-  panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  scrim.addEventListener('click', close);
+  menuBtn.addEventListener('click', function () { toggleSide(!side.classList.contains('show')); });
+  panel.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { if (side.classList.contains('show')) { toggleSide(false); menuBtn.focus(); } else close(); return; }
+    if (e.key !== 'Tab') return; /* keep keyboard focus inside the dialog */
+    var f = [].filter.call(panel.querySelectorAll('button, a[href], input, select, textarea'), function (el) { return !el.disabled && el.offsetParent !== null; });
+    if (!f.length) return;
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  });
   document.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('[data-open-chat]');
     if (t) { e.preventDefault(); open(t); }
   });
 
-  function add(who, html) {
+  /* Past chats, kept in this browser only */
+  function dayLabel(ts) {
+    var d = new Date(ts), now = new Date(), a = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    return ts >= a ? 'Today' : (ts >= a - 864e5 ? 'Yesterday' : 'Earlier');
+  }
+  function renderHistory() {
+    var q = findInput.value.trim().toLowerCase(), groups = {}, order = [];
+    chats.filter(function (c) { return c.msgs.length && (!q || c.title.toLowerCase().indexOf(q) > -1); }).forEach(function (c) {
+      var g = dayLabel(c.t); if (!groups[g]) { groups[g] = []; order.push(g); } groups[g].push(c);
+    });
+    historyNav.innerHTML = order.length ? order.map(function (g) {
+      return '<p class="chat-day">' + g + '</p><ul>' + groups[g].map(function (c) {
+        return '<li><button type="button" class="chat-past" data-chat="' + c.id + '"' + (cur && c.id === cur.id ? ' aria-current="true"' : '') + '>' + esc(c.title) + '</button></li>';
+      }).join('') + '</ul>';
+    }).join('') : '<p class="chat-none">' + (q ? 'No chats match.' : 'Your chats will show here.') + '</p>';
+  }
+  function newChat() {
+    cur = { id: 'c' + Date.now(), title: 'New chat', t: Date.now(), msgs: [] };
+    chats.unshift(cur); log.innerHTML = ''; title.textContent = 'New chat'; lastSvc = null; waitingRef = false;
+    greet(); renderHistory();
+  }
+  function loadChat(id) {
+    var c = chats.filter(function (x) { return x.id === id; })[0]; if (!c) return;
+    cur = c; log.innerHTML = ''; title.textContent = c.title; lastSvc = null;
+    c.msgs.forEach(function (m) { draw(m.w, m.h, m.o); });
+    setChips(DEFAULT_CHIPS); renderHistory(); toggleSide(false); input.focus();
+  }
+  panel.querySelector('#chat-new').addEventListener('click', function () {
+    chats = chats.filter(function (c) { return c.msgs.length; }); newChat(); toggleSide(false); input.focus();
+  });
+  historyNav.addEventListener('click', function (e) { var b = e.target.closest('[data-chat]'); if (b) loadChat(b.getAttribute('data-chat')); });
+  findInput.addEventListener('input', renderHistory);
+  panel.querySelector('#chat-clear').addEventListener('click', function () {
+    chats = []; save(); newChat();
+    historyNav.insertAdjacentHTML('afterbegin', '<p class="chat-none" role="status">All chats cleared from this device.</p>');
+  });
+
+  function draw(who, html, o) {
     var d = document.createElement('div');
-    d.className = 'msg ' + (who === 'bot' ? 'msg-bot' : 'msg-user');
-    d.innerHTML = who === 'bot' ? html : esc(html);
-    if (who === 'bot') d.insertAdjacentHTML('afterbegin', '<span class="visually-hidden">Assistant: </span>');
-    else d.insertAdjacentHTML('afterbegin', '<span class="visually-hidden">You: </span>');
+    if (who === 'user') { d.className = 'msg msg-user'; d.innerHTML = '<span class="visually-hidden">You: </span>' + esc(html); }
+    else {
+      o = o || {};
+      var acts = (o.actions || []).map(function (a) { return '<a class="btn btn-sm ' + (a.primary ? 'btn-primary' : 'btn-secondary') + '" href="' + a.href + '">' + esc(a.label) + '</a>'; }).join('');
+      var meta = o.source ? '<p class="msg-meta">Source: <a href="' + o.source.href + '">' + esc(o.source.label) + '</a><button type="button" class="msg-copy">' + (I.copy || '') + 'Copy</button></p>' : '';
+      d.className = 'msg msg-bot';
+      d.innerHTML = logo + '<div class="msg-body"><span class="visually-hidden">Assistant: </span><div class="msg-text">' + html + '</div>' + (acts ? '<div class="msg-actions">' + acts + '</div>' : '') + meta + '</div>';
+    }
     log.appendChild(d); log.scrollTop = log.scrollHeight;
   }
+  function add(who, html, o) {
+    draw(who, html, o);
+    if (!cur) return;
+    cur.msgs.push({ w: who, h: html, o: o || null });
+    if (who === 'user' && cur.title === 'New chat') { cur.title = html.length > 38 ? html.slice(0, 36) + '…' : html; title.textContent = cur.title; }
+    cur.t = Date.now(); save(); renderHistory();
+  }
+  log.addEventListener('click', function (e) {
+    var b = e.target.closest('.msg-copy'); if (!b) return;
+    var txt = b.closest('.msg-body').querySelector('.msg-text').innerText;
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(function () {});
+    b.lastChild.textContent = 'Copied';
+    setTimeout(function () { b.lastChild.textContent = 'Copy'; }, 2000);
+  });
+  var DEFAULT_CHIPS = ['Check my status', 'Talk to a person', 'Make a complaint'];
   function setChips(list) {
     chips.innerHTML = list.map(function (c) { return '<button type="button" class="chip">' + esc(c) + '</button>'; }).join('');
   }
   chips.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) ask(b.textContent); });
-  panel.querySelector('#chat-form').addEventListener('submit', function (e) {
-    e.preventDefault(); var v = input.value.trim(); if (!v) return; input.value = ''; ask(v);
-  });
+  function sync() { send.classList.toggle('is-empty', !input.value.trim()); input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 120) + 'px'; }
+  input.addEventListener('input', sync);
+  input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); panel.querySelector('#chat-form').requestSubmit ? panel.querySelector('#chat-form').requestSubmit() : submit(); } });
+  function submit() { var v = input.value.trim(); if (!v) return input.focus(); input.value = ''; sync(); ask(v); }
+  panel.querySelector('#chat-form').addEventListener('submit', function (e) { e.preventDefault(); submit(); });
+  sync();
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition, mic = panel.querySelector('.chat-mic');
+  if (SR) {
+    mic.hidden = false;
+    mic.addEventListener('click', function () {
+      var r = new SR(); r.lang = 'en-NG'; r.interimResults = false;
+      mic.classList.add('listening'); mic.setAttribute('aria-label', 'Listening');
+      r.onresult = function (ev) { input.value = ev.results[0][0].transcript; sync(); input.focus(); };
+      r.onend = function () { mic.classList.remove('listening'); mic.setAttribute('aria-label', 'Speak your question'); };
+      try { r.start(); } catch (er) { r.onend(); }
+    });
+  }
 
   function greet() {
-    add('bot', '<p>Hello. I can help you find the right service, tell you what documents you need, and check where your application is.</p><p>What do you need to do?</p>');
-    setChips(['Check my application', 'Get a birth certificate', 'What documents do I need?', 'Make a complaint', 'Talk to a person']);
+    draw('bot', '<p>Hello. I can help you find the right service, tell you what documents you need, and check where your application is.</p><p>What do you need to do?</p>');
+    setChips(['Check my status', 'Get a birth certificate', 'What documents do I need?', 'Talk to a person', 'Make a complaint']);
   }
   function ask(text) { add('user', text); setTimeout(function () { reply(text); }, 250); }
 
@@ -104,8 +212,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     return best;
   }
-  function link(s) { return '<a href="service-' + s.id + '.html">' + esc(s.short) + ' page</a>'; }
-  function source(s) { return '<p class="hint" style="margin:6px 0 0;font-size:.8125rem">From the ' + esc(s.short.toLowerCase()) + ' page</p>'; }
   function statusReply(ref) {
     var app = CS.findApp(ref);
     if (!app) return '<p>I can’t find <strong>' + esc(CS.normRef(ref)) + '</strong>. Check the reference in your text message. If you applied in the last hour, it may not show yet.</p>';
@@ -133,7 +239,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (/complain|complaint|report|bad service|unfair|bribe|extort/.test(t)) {
       add('bot', '<p>I’m sorry something went wrong. You can <a href="support.html?type=complaint">make a complaint here</a>. You’ll get a ticket number straight away and a reply within 2 working days.</p>' +
         (/bribe|extort/.test(t) ? '<p>Our staff should never ask you for money outside this website. Please include the office and date in your complaint.</p>' : ''));
-      setChips(['Talk to a person', 'Check my application']); return;
+      setChips(['Talk to a person', 'Check my status']); return;
     }
     if (/person|human|agent|officer|call|phone number|speak|talk/.test(t)) {
       add('bot', '<p>Call our free help line on <a href="tel:08000000000">' + esc(D.helpline) + '</a>, Monday to Saturday, 8am to 6pm. Staff speak English, Hausa and Yoruba, and can fill in a form with you.</p><p>Or <a href="help.html#find-office">visit an office</a>.</p>'); return;
@@ -162,8 +268,8 @@ document.addEventListener('DOMContentLoaded', function () {
       } else {
         h = '<p>The service you need is <strong>' + esc(svc.name) + '</strong>. ' + esc(svc.summary) + '</p><p>Fee: ' + esc(svc.feeText) + ' · Takes ' + esc(svc.timeText.toLowerCase()) + ' · ' + (svc.account ? 'Account needed' : 'No account needed') + '.</p>';
       }
-      h += '<p><a href="' + (svc.account ? 'signin.html?next=apply.html%3Fservice%3D' : 'apply.html?service=') + svc.id + '">Start your application</a> or read the ' + link(svc) + '.</p>' + source(svc);
-      add('bot', h);
+      add('bot', h, { actions: [{ label: svc.account ? 'Sign in to start' : 'Start application', href: (svc.account ? 'signin.html?next=apply.html%3Fservice%3D' : 'apply.html?service=') + svc.id, primary: true },
+        { label: 'See full guide', href: 'service-' + svc.id + '.html' }], source: { label: svc.name, href: 'service-' + svc.id + '.html' } });
       setChips(['What documents do I need?', 'How much is it?', 'How long does it take?', 'Who can apply?']);
       return;
     }
@@ -173,9 +279,9 @@ document.addEventListener('DOMContentLoaded', function () {
       words.forEach(function (w) { if (hay.indexOf(w) > -1) hits++; });
       return words.length && hits >= Math.max(1, Math.ceil(words.length / 2));
     })[0];
-    if (faq) { add('bot', '<p>' + faq.a + '</p><p class="hint" style="margin:6px 0 0;font-size:.8125rem">From Help and FAQ: “' + esc(faq.q) + '”</p>'); return; }
+    if (faq) { add('bot', '<p>' + faq.a + '</p>', { source: { label: 'Help: ' + faq.q, href: 'help.html#faqs' } }); return; }
     add('bot', '<p>Sorry, I don’t know that one. I only answer from this website, so I won’t guess.</p><p>Try saying what you need in a few words, like “renew my licence”, or call <a href="tel:08000000000">' + esc(D.helpline) + '</a>.</p>');
-    setChips(['Check my application', 'Find a service', 'Talk to a person']);
+    setChips(['Check my status', 'Find a service', 'Talk to a person']);
   }
 });
 })();
