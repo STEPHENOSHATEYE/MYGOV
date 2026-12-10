@@ -3,17 +3,20 @@ document.addEventListener('DOMContentLoaded', function () {
   'use strict';
   var CS = window.CS, A = window.AUTH, D = CS.data, esc = CS.esc, root = document.getElementById('signin-root');
   var who = '', code = '', next = CS.safeNext();
+  var regHref = 'register.html' + (next ? '?next=' + encodeURIComponent(next) : '');
 
   if (CS.user()) { location.replace(next || 'index.html'); return; }
 
   function keyOf(v) { return A.phone(v) || A.email(v) || ''; }
   function step1(errors, value) {
     root.innerHTML = '<form id="si-form" novalidate>' + A.summary(errors) +
-      '<h1>Sign in</h1><p>We’ll send you a 6-number code. There’s no password to remember.</p>' +
-      A.field({ id: 'si-who', label: 'Phone number or email', hint: 'Use the one you created your account with.', value: value,
+      A.head('login', 'Sign in', 'Use the phone number or email on your account. We’ll send you a code.') +
+      A.field({ id: 'si-who', label: 'Phone number or email', value: value,
         attrs: ' autocomplete="username" spellcheck="false" autocapitalize="off"' }, errors) +
-      '<button class="btn btn-primary" type="submit">Send code</button>' +
-      '<p class="demo-note" style="margin-top:20px">Demo: use 0803 000 0021 to sign in as Hauwa Yusuf, a sample citizen with 4 applications.</p></form>';
+      '<button class="btn btn-primary btn-block" type="submit">Continue</button>' +
+      '<p class="demo-note">Demo: use 0803 000 0021 to sign in as Hauwa Yusuf.</p></form>' +
+      '<div class="auth-or"><span>New to MYGOV • NG?</span></div>' +
+      '<a class="btn btn-primary btn-block" href="' + esc(regHref) + '" id="side-register">Create an account</a>';
     if (errors) A.focusTop(root);
     document.getElementById('si-form').addEventListener('submit', function (e) {
       e.preventDefault();
@@ -26,12 +29,15 @@ document.addEventListener('DOMContentLoaded', function () {
   function step2(errors) {
     var shown = /^0\d{10}$/.test(who) ? A.prettyPhone(who) : who;
     root.innerHTML = '<form id="si-code" novalidate>' + A.summary(errors) +
-      '<h1>Enter your code</h1><p>We sent a 6-number code to <strong>' + esc(shown) + '</strong>. It works for 10 minutes.</p>' +
+      A.head('lock', 'Enter your code', 'We sent a 6-number code to <strong>' + esc(shown) + '</strong>.') +
       '<p class="demo-note">Demo only: your code is <strong>' + code + '</strong>.</p>' + A.codeField(errors) +
-      '<div class="btn-row"><button class="btn btn-primary" type="submit">Sign in</button>' +
-      '<button class="btn-link" type="button" id="si-back">Use a different number or email</button></div></form>';
+      '<button class="btn btn-primary btn-block" type="submit">Sign in</button>' +
+      '<p class="auth-links"><button class="btn-link" type="button" id="si-resend">Send a new code</button>' +
+      '<button class="btn-link" type="button" id="si-back">Change number or email</button></p>' +
+      '<p class="visually-hidden" role="status" id="si-status"></p></form>';
     errors ? A.focusTop(root) : document.getElementById('otp').focus();
     document.getElementById('si-back').addEventListener('click', function () { step1(null, shown); });
+    document.getElementById('si-resend').addEventListener('click', function () { code = CS.newCode(); step2(); document.getElementById('si-status').textContent = 'We sent a new code.'; });
     document.getElementById('si-code').addEventListener('submit', function (e) {
       e.preventDefault();
       var v = document.getElementById('otp').value.replace(/\D/g, '');
@@ -41,6 +47,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (!acc) {
         acc = JSON.parse(JSON.stringify(D.demoAccount));
         acc.key = who; acc.contact = /^0\d{10}$/.test(who) ? A.prettyPhone(who) : who;
+        if (A.email(who)) acc.email = who; else acc.phone = acc.contact;
       }
       CS.signIn(acc);
       location.href = next || 'index.html?welcome=1';

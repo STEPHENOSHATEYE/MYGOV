@@ -9,6 +9,10 @@ document.addEventListener('DOMContentLoaded', function () {
     if (document.getElementById('home-guest')) return; // guest home stays
     location.replace('signin.html?next=account.html'); return;
   }
+  // Older demo sign-ins were saved without these fields
+  if (u.type === 'citizen' && u.name === D.demoAccount.name) {
+    ['phone', 'email', 'gender', 'dob', 'lga'].forEach(function (k) { if (!u[k]) u[k] = D.demoAccount[k]; });
+  }
   var guest = document.getElementById('home-guest');
   if (guest) guest.remove();
   document.title = 'Your applications | MyGov NG';
@@ -22,7 +26,13 @@ document.addEventListener('DOMContentLoaded', function () {
   var first = (u.name || 'there').split(' ')[0];
   var initials = (u.name || '?').split(' ').map(function (w) { return w.charAt(0); }).join('').slice(0, 2).toUpperCase();
   [].forEach.call(document.querySelectorAll('.avatar'), function (a) { a.textContent = initials; });
-  var who = u.type === 'citizen' ? 'Nigerian citizen' : u.type === 'resident' ? 'Foreign resident' : 'Visitor';
+  var who = u.type === 'citizen' ? 'Citizen' : u.type === 'resident' ? 'Foreign resident' : u.type === 'visitor' ? 'Visitor' : 'Non-citizen';
+  function maskEmail(m) { m = String(m || ''); var at = m.indexOf('@'); return at > 0 ? m.charAt(0) + '•••••' + m.slice(at) : m; }
+  function fact(label, value, wide) { return value ? '<div' + (wide ? ' class="id-wide"' : '') + '><dt>' + esc(label) + '</dt><dd>' + esc(value) + '</dd></div>' : ''; }
+  var facts = fact(u.idLabel === 'NIN' ? 'NIN' : 'Passport number', u.idMasked) +
+    fact('Phone number', u.phone ? maskContact(u.phone) : '') +
+    fact('Email address', u.email ? maskEmail(u.email) : '', true) +
+    fact(u.nationality ? 'Nationality' : 'Gender', u.nationality || u.gender);
   var apps = CS.allApps().slice().sort(function (a, b) {
     var x = a.state === 'action' ? 0 : 1, y = b.state === 'action' ? 0 : 1;
     return x - y || (a.submitted < b.submitted ? 1 : -1);
@@ -65,17 +75,24 @@ document.addEventListener('DOMContentLoaded', function () {
   var detailsPanel = '<dl class="details-list">' +
     '<div><dt>Name</dt><dd>' + esc(u.name) + '</dd></div>' +
     '<div><dt>' + esc(u.idLabel || 'ID') + '</dt><dd>' + esc(u.idMasked || '') + '</dd></div>' +
-    '<div><dt>Mobile number or email</dt><dd>' + esc(u.contact || '') + '</dd></div>' +
+    (u.phone ? '<div><dt>Phone number</dt><dd>' + esc(u.phone) + '</dd></div>' : '') +
+    (u.email ? '<div><dt>Email address</dt><dd>' + esc(u.email) + '</dd></div>' : '') +
+    (u.gender ? '<div><dt>Gender</dt><dd>' + esc(u.gender) + '</dd></div>' : '') +
+    (u.dob ? '<div><dt>Date of birth</dt><dd>' + esc(CS.fmtDate(u.dob)) + '</dd></div>' : '') +
+    (u.nationality ? '<div><dt>Nationality</dt><dd>' + esc(u.nationality) + '</dd></div>' : '') +
     '<div><dt>Account type</dt><dd>' + who + '</dd></div></dl>' +
+    '<p><button class="btn btn-secondary" type="button" data-signout>Sign out</button></p>' +
     '<p class="hint">To change your name or ID number, contact the office that issued it. To change your phone number, call ' + esc(D.helpline) + '.</p>';
 
   var unread = Math.min(notes.length, 2);
   root.innerHTML =
-    '<section class="profile-head"><div class="container profile-row">' +
-      '<span class="avatar avatar-lg" aria-hidden="true">' + esc(initials) + '</span>' +
-      '<div class="profile-who"><h1 id="dash-title" tabindex="-1">Welcome back, ' + esc(first) + '</h1>' +
-      '<p class="profile-meta"><span class="tag">' + who + '</span><span>' + esc(u.idLabel || 'ID') + ' ' + esc(u.idMasked || '') + '</span><span>' + esc(maskContact(u.contact)) + '</span></p></div>' +
-      '<button class="btn btn-secondary btn-sm" type="button" data-signout>Sign out</button>' +
+    '<section class="profile-head"><div class="container">' +
+      '<h1 id="dash-title" tabindex="-1">Welcome back, ' + esc(first) + '</h1>' +
+      '<div class="id-bar">' +
+        '<div class="id-who"><span class="avatar avatar-lg" aria-hidden="true">' + esc(initials) + '</span>' +
+        '<p><strong>' + esc(u.name) + '</strong><span class="id-tag">' + who + '</span></p></div>' +
+        '<dl class="id-facts">' + facts + '</dl>' +
+      '</div>' +
     '</div></section>' +
     '<div class="container dash">' +
       '<div class="dash-main">' +

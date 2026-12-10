@@ -236,6 +236,8 @@
     function applyLang(l) {
       [].forEach.call(document.querySelectorAll('[data-lang]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === l)); });
       [].forEach.call(document.querySelectorAll('[data-lang-code]'), function (c) { c.textContent = l.toUpperCase(); });
+      [].forEach.call(document.querySelectorAll('[data-lang-name]'), function (c) {
+        var m = (D.langs || []).filter(function (x) { return x[0] === l; })[0]; if (m) c.textContent = m[1]; });
       [].forEach.call(document.querySelectorAll('select[data-lang-select]'), function (sel) { sel.value = l; });
       var note = document.getElementById('lang-note');
       if (note) {

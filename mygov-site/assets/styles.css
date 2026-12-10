@@ -625,7 +625,7 @@ html.a11y-motion *, html.a11y-motion *::before, html.a11y-motion *::after { tran
 /* Forms */
 .field { margin: 0 0 24px; }
 .field > label, .field legend, .label { display: block; font-weight: 700; margin-bottom: 6px; color: var(--text); }
-.q-title { font-size: 1.75rem; font-weight: 800; color: var(--green-deep); margin-bottom: 8px; padding: 0; }
+.q-title { font-size: 1.75rem; font-weight: 800; color: var(--text); margin-bottom: 8px; padding: 0; }
 @media (min-width: 768px) { .q-title { font-size: 2.25rem; } }
 .hint { display: block; color: var(--secondary); margin-bottom: 10px; font-size: .9375rem; }
 .input, select.input, textarea.input {
@@ -1575,3 +1575,78 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
   .layout > .aside-sticky { order: -1; }
   .aside-sticky .btn-start.btn-secondary { background: var(--green); color: var(--nds-color-text-white); border-color: var(--green); }
 }
+
+/* Mobile menu: language and accessibility fold away, sign in is a clear button (10 Dec) */
+.nav-settings { gap: 0; margin-top: 8px; border-top: 1px solid var(--border-default); }
+.nav-more { border-bottom: 1px solid var(--border-default); }
+.nav-more summary { display: flex; align-items: center; gap: 12px; min-height: 56px; cursor: pointer; list-style: none; font-weight: 600; color: var(--text); }
+.nav-more summary::-webkit-details-marker { display: none; }
+.nav-more summary > svg:first-child { width: 22px; height: 22px; color: var(--green); flex: none; }
+.nav-more-t { flex: 1; }
+.nav-more-v { color: var(--secondary); font-weight: 400; font-size: .875rem; }
+.nav-more summary .chev { transition: transform .15s; }
+.nav-more[open] summary .chev { transform: rotate(180deg); }
+.nav-more-body { padding: 0 0 12px; }
+.nav-more-body .menu-title { display: none; }
+.nav-auth { display: grid; gap: 12px; margin-top: 20px; }
+.nav-auth .btn { width: 100%; justify-content: center; }
+@media (min-width: 1024px) { .nav-auth { display: none !important; } }
+
+/* Sign in and create account: one short form beside a pale green panel (10 Dec, after eCitizen and services.gov.ng) */
+.auth-split { display: grid; gap: 32px; padding-top: 32px; padding-bottom: 56px; }
+@media (min-width: 1024px) { .auth-split { grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; padding-top: 40px; } }
+.auth-main { display: flex; justify-content: center; }
+.auth-form { width: 100%; max-width: 440px; }
+@media (min-width: 1024px) { .auth-main { order: 2; align-items: center; } .auth-form { padding: 24px 0; } }
+.auth-head { margin-bottom: 24px; }
+.auth-ico { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--tint); color: var(--green); margin-bottom: 16px; }
+.auth-ico svg { width: 24px; height: 24px; }
+.auth-head h1 { font-size: 2rem; margin: 0 0 6px; }
+.auth-head p { margin: 0; color: var(--secondary); }
+.btn-block { display: flex; width: 100%; justify-content: center; }
+.auth-form .demo-note { margin: 16px 0 0; }
+.auth-or { display: flex; align-items: center; gap: 12px; margin: 28px 0 16px; color: var(--secondary); font-size: .9375rem; }
+.auth-or::before, .auth-or::after { content: ""; flex: 1; height: 1px; background: var(--border-default); }
+.auth-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; margin: 16px 0 0; }
+.auth-switch { text-align: center; margin: 24px 0 0; }
+.auth-small { font-size: .875rem; color: var(--secondary); margin: 0 0 16px; }
+.auth-tip { background: var(--info-bg); border: 1px solid var(--info-border); border-radius: var(--radius); padding: 10px 14px; font-size: .9375rem; margin: -8px 0 24px; }
+.auth-brand { display: none; }
+@media (min-width: 1024px) {
+  .auth-brand { display: flex; flex-direction: column; gap: 20px; order: 1; background: var(--tint); border: 1px solid var(--border); border-radius: 16px; padding: 40px; min-height: 560px; }
+}
+.auth-brand-mark { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--text); margin: 0; }
+.auth-brand-mark .brand-mark { width: 40px; height: 40px; }
+.auth-brand-h { font-size: 2rem; font-weight: 700; line-height: 1.2; letter-spacing: -.02em; color: var(--text); margin: 24px 0 0; max-width: 16ch; }
+.auth-ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.auth-ticks li { display: flex; gap: 10px; align-items: flex-start; }
+.auth-ticks svg { width: 22px; height: 22px; color: var(--green); flex: none; }
+.auth-fact { margin-top: auto; background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+.auth-fact p { margin: 0 0 6px; }
+/* Citizen / non-citizen switch */
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin: 0 0 24px; background: var(--page); border: 1px solid var(--border-default); border-radius: 999px; }
+.seg-opt { position: relative; }
+.seg-opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.seg-opt span { display: grid; place-items: center; min-height: 44px; border-radius: 999px; font-weight: 600; color: var(--secondary); text-align: center; padding: 0 8px; }
+.seg-opt input:checked + span { background: var(--green); color: var(--nds-color-text-white); }
+.seg-opt input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+/* Date of birth: day, month name, year on one line */
+.dob { display: grid; grid-template-columns: 1fr 1.6fr 1.2fr; gap: 10px; }
+.dob-l { display: block; font-size: .875rem; color: var(--secondary); margin-bottom: 4px; font-weight: 500; }
+.dob .input { width: 100%; max-width: none; }
+
+/* Signed-in home: user info bar (10 Dec, after eCitizen) */
+.profile-head { background: var(--tint); padding: 24px 0 28px; }
+.profile-head h1 { font-size: 1.75rem; margin: 0 0 16px; }
+@media (min-width: 768px) { .profile-head h1 { font-size: 2rem; } }
+.id-bar { display: grid; gap: 16px; background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; }
+@media (min-width: 1024px) { .id-bar { grid-template-columns: auto 1fr; align-items: center; gap: 32px; padding: 16px 24px; } }
+.id-who { display: flex; align-items: center; gap: 14px; }
+.id-who p { margin: 0; display: grid; gap: 4px; justify-items: start; }
+.id-who strong { font-size: 1.125rem; text-transform: uppercase; letter-spacing: .02em; }
+.id-tag { display: inline-block; font-size: .75rem; font-weight: 700; color: var(--green-deep); background: var(--tint); border: 1px solid var(--green); border-radius: 999px; padding: 2px 10px; }
+.id-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; margin: 0; }
+@media (min-width: 1024px) { .id-facts { display: flex; flex-wrap: wrap; gap: 12px 0; } .id-facts > div { padding: 0 28px; border-left: 1px solid var(--border-default); } }
+.id-facts dt { font-size: .8125rem; color: var(--secondary); }
+.id-facts dd { margin: 2px 0 0; font-weight: 600; word-break: break-word; }
+@media (max-width: 1023px) { .id-facts .id-wide { grid-column: 1 / -1; order: 9; } }

@@ -27,16 +27,25 @@
       (err ? '<span class="error-message" id="' + o.id + '-error"><span class="visually-hidden">Error:</span>' + esc(err) + '</span>' : '') +
       input + '</div>';
   }
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   function dateField(o, errors) {
     var err = errFor(errors, o.id + '-day'), v = o.value || {};
-    var part = function (k, label, w, max) {
-      return '<div class="date-part"><label for="' + o.id + '-' + k + '">' + label + '</label><input class="input input-w-' + w + '" id="' + o.id + '-' + k +
-        '" inputmode="numeric" maxlength="' + max + '" value="' + esc(v[k] || '') + '"></div>';
-    };
-    return '<div class="field' + (err ? ' field-error' : '') + '"><fieldset role="group" aria-describedby="' + o.id + '-hint' + (err ? ' ' + o.id + '-error' : '') + '">' +
-      '<legend class="label">' + esc(o.label) + '</legend><span class="hint" id="' + o.id + '-hint">For example, 27 3 1990</span>' +
+    var inv = err ? ' aria-invalid="true"' : '';
+    var months = '<option value="">Month</option>' + MONTHS.map(function (m, i) {
+      return '<option value="' + (i + 1) + '"' + (String(v.month) === String(i + 1) ? ' selected' : '') + '>' + m + '</option>'; }).join('');
+    return '<div class="field' + (err ? ' field-error' : '') + '"><fieldset role="group"' + (err ? ' aria-describedby="' + o.id + '-error"' : '') + '>' +
+      '<legend class="label">' + esc(o.label) + '</legend>' +
       (err ? '<span class="error-message" id="' + o.id + '-error"><span class="visually-hidden">Error:</span>' + esc(err) + '</span>' : '') +
-      '<div class="date-input">' + part('day', 'Day', 2, 2) + part('month', 'Month', 2, 2) + part('year', 'Year', 4, 4) + '</div></fieldset></div>';
+      '<div class="dob">' +
+      '<div><label class="dob-l" for="' + o.id + '-day">Day</label><input class="input" id="' + o.id + '-day" inputmode="numeric" maxlength="2" placeholder="DD" autocomplete="bday-day" value="' + esc(v.day || '') + '"' + inv + '></div>' +
+      '<div><label class="dob-l" for="' + o.id + '-month">Month</label><select class="input" id="' + o.id + '-month" autocomplete="bday-month"' + inv + '>' + months + '</select></div>' +
+      '<div><label class="dob-l" for="' + o.id + '-year">Year</label><input class="input" id="' + o.id + '-year" inputmode="numeric" maxlength="4" placeholder="YYYY" autocomplete="bday-year" value="' + esc(v.year || '') + '"' + inv + '></div>' +
+      '</div></fieldset></div>';
+  }
+  // Small icon, heading and one line under it, used at the top of each sign-in and sign-up step
+  function head(ico, title, sub) {
+    return '<div class="auth-head"><span class="auth-ico" aria-hidden="true">' + (window.CS.data.authIcons[ico] || '') + '</span>' +
+      '<h1 tabindex="-1">' + esc(title) + '</h1>' + (sub ? '<p>' + sub + '</p>' : '') + '</div>';
   }
   function readDate(id) {
     var g = function (k) { return (document.getElementById(id + '-' + k).value || '').trim(); };
@@ -46,7 +55,7 @@
     if (!d.day && !d.month && !d.year) return 'Enter your date of birth';
     var day = +d.day, m = +d.month, y = +d.year;
     var dt = new Date(y, m - 1, day);
-    if (!(y > 1900) || dt.getMonth() !== m - 1 || dt.getDate() !== day) return 'Date of birth must be a real date, like 27 3 1990';
+    if (!(y > 1900) || dt.getMonth() !== m - 1 || dt.getDate() !== day) return 'Date of birth must be a real date, like 27 March 1990';
     if (dt > new Date()) return 'Date of birth must be in the past';
     return '';
   }
@@ -66,5 +75,5 @@
   }
 
   window.AUTH = { summary: summary, field: field, dateField: dateField, readDate: readDate, dateError: dateError, phone: phone,
-    email: email, prettyPhone: prettyPhone, focusTop: focusTop, codeField: codeField };
+    email: email, prettyPhone: prettyPhone, focusTop: focusTop, codeField: codeField, head: head };
 })();
