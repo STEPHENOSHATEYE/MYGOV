@@ -215,7 +215,7 @@ document.addEventListener('DOMContentLoaded', function () {
     } else if (q.type === 'date') {
       a = a || {};
       inner = '<fieldset' + (desc ? ' aria-describedby="' + desc + '"' : '') + ' role="group"><legend><h1 class="q-title">' + esc(title) + '</h1></legend>' + hint + errMsg(main, q.id) +
-        '<div class="date-inputs">' + dpart('d', 'Day', a.d, 'input-w-5') + dpart('m', 'Month', a.m, 'input-w-5') + dpart('y', 'Year', a.y, 'input-w-4') + '</div></fieldset>';
+        CS.dateInput({ ids: { d: q.id + '-d', m: q.id + '-m', y: q.id + '-y' }, value: a, past: q.past, invalid: !!main }) + '</fieldset>';
     } else if (q.type === 'upload') {
       a = a || {};
       inner = '<fieldset' + (desc ? ' aria-describedby="' + desc + '"' : '') + '><legend><h1 class="q-title">' + esc(title) + '</h1></legend>' + hint + errMsg(main, q.id) + '<div class="radios">' +

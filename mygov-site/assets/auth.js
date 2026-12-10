@@ -27,20 +27,14 @@
       (err ? '<span class="error-message" id="' + o.id + '-error"><span class="visually-hidden">Error:</span>' + esc(err) + '</span>' : '') +
       input + '</div>';
   }
-  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   function dateField(o, errors) {
     var err = errFor(errors, o.id + '-day'), v = o.value || {};
     var inv = err ? ' aria-invalid="true"' : '';
-    var months = '<option value="" class="ph">Month</option>' + MONTHS.map(function (m, i) {
-      return '<option value="' + (i + 1) + '"' + (String(v.month) === String(i + 1) ? ' selected' : '') + '>' + m + '</option>'; }).join('');
     return '<div class="field' + (err ? ' field-error' : '') + '"><fieldset role="group"' + (err ? ' aria-describedby="' + o.id + '-error"' : '') + '>' +
       '<legend class="label">' + esc(o.label) + '</legend>' +
       (err ? '<span class="error-message" id="' + o.id + '-error"><span class="visually-hidden">Error:</span>' + esc(err) + '</span>' : '') +
-      '<div class="dob">' +
-      '<div><label class="dob-l" for="' + o.id + '-day">Day</label><input class="input" id="' + o.id + '-day" inputmode="numeric" maxlength="2" placeholder="DD" autocomplete="bday-day" value="' + esc(v.day || '') + '"' + inv + '></div>' +
-      '<div><label class="dob-l" for="' + o.id + '-month">Month</label><select class="input" id="' + o.id + '-month" autocomplete="bday-month"' + inv + '>' + months + '</select></div>' +
-      '<div><label class="dob-l" for="' + o.id + '-year">Year</label><input class="input" id="' + o.id + '-year" inputmode="numeric" maxlength="4" placeholder="YYYY" autocomplete="bday-year" value="' + esc(v.year || '') + '"' + inv + '></div>' +
-      '</div></fieldset></div>';
+      window.CS.dateInput({ ids: { d: o.id + '-day', m: o.id + '-month', y: o.id + '-year' }, value: { d: v.day, m: v.month, y: v.year }, past: true, invalid: !!err, autocomplete: true }) +
+      '</fieldset></div>';
   }
   // Small icon, heading and one line under it, used at the top of each sign-in and sign-up step
   function head(ico, title, sub) {

@@ -1763,3 +1763,23 @@ select.input, .who-filter select {
 .hero.hero-center { padding-top: 56px; }
 @media (min-width: 768px) { .hero.hero-center { padding-top: 72px; } }
 @media (min-width: 1280px) { .hero.hero-center { padding-top: 104px; } }
+
+/* Date input, a design system component (10 Dec, Alex): Day / Month name / Year in white 8 px fields, and a
+   calendar button (Hugeicons calendar-03) that opens the browser's own date picker and fills the three fields. */
+.date-field { display: grid; grid-template-columns: minmax(64px, 84px) minmax(140px, 200px) minmax(88px, 112px) auto; gap: 10px; align-items: end; }
+.df-part .input { width: 100%; max-width: none; text-align: left; }
+.df-l { display: block; font-size: .875rem; font-weight: 500; color: var(--secondary); margin-bottom: 4px; }
+.df-cal { position: relative; }
+.df-cal[hidden] { display: none; }
+.df-btn { min-height: 48px; width: 48px; padding: 0; justify-content: center; border-radius: var(--radius); }
+.df-btn svg { width: 22px; height: 22px; }
+.df-native { position: absolute; inset: auto 0 0 auto; width: 1px; height: 1px; opacity: 0; pointer-events: none; border: 0; padding: 0; }
+@media (max-width: 479px) {
+  .date-field { grid-template-columns: 1fr 1.7fr 1.25fr; }
+  .df-cal { grid-column: 1 / -1; }
+  .df-btn { width: auto; padding: 0 16px; gap: 8px; }
+  .df-btn::after { content: "Pick from a calendar"; font-weight: 600; }
+}
+/* Browser autofill paints fields pale blue; keep them white */
+.input:-webkit-autofill, .input:-webkit-autofill:hover, .input:-webkit-autofill:focus { -webkit-box-shadow: inset 0 0 0 100px var(--white); -webkit-text-fill-color: var(--text); }
+.ask-lang select { border-radius: 8px; }

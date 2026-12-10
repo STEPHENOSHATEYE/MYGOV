@@ -114,6 +114,45 @@
     params: new URLSearchParams(location.search)
   };
 
+
+  // Date input (design system component, 10 Dec): Day, Month (named, styled dropdown) and Year, typed or picked from a calendar.
+  // ids: {d, m, y} element ids. Typing stays the main way in, because a calendar that opens on today is slow for birth dates.
+  window.CS.dateInput = function (o) {
+    var v = o.value || {}, inv = o.invalid ? ' aria-invalid="true"' : '', ac = o.autocomplete;
+    var months = '<option value="" class="ph">Month</option>' + MONTHS.map(function (m, i) {
+      return '<option value="' + (i + 1) + '"' + (String(v.m) === String(i + 1) ? ' selected' : '') + '>' + m + '</option>'; }).join('');
+    return '<div class="date-field" data-date-field' + (o.past ? ' data-past' : '') + '>' +
+      '<div class="df-part df-d"><label class="df-l" for="' + o.ids.d + '">Day</label><input class="input" id="' + o.ids.d + '" inputmode="numeric" maxlength="2" placeholder="DD"' + (ac ? ' autocomplete="bday-day"' : ' autocomplete="off"') + ' value="' + esc(v.d || '') + '"' + inv + '></div>' +
+      '<div class="df-part df-m"><label class="df-l" for="' + o.ids.m + '">Month</label><select class="input" id="' + o.ids.m + '"' + (ac ? ' autocomplete="bday-month"' : '') + inv + '>' + months + '</select></div>' +
+      '<div class="df-part df-y"><label class="df-l" for="' + o.ids.y + '">Year</label><input class="input" id="' + o.ids.y + '" inputmode="numeric" maxlength="4" placeholder="YYYY"' + (ac ? ' autocomplete="bday-year"' : ' autocomplete="off"') + ' value="' + esc(v.y || '') + '"' + inv + '></div>' +
+      '<div class="df-cal" hidden><button type="button" class="btn btn-secondary df-btn" aria-label="Choose from a calendar">' + ((D.chatIcons || {}).calendar || '') + '</button>' +
+      '<input type="date" class="df-native" tabindex="-1" aria-hidden="true"></div></div>';
+  };
+  window.CS.bindDates = function (root) {
+    [].forEach.call((root || document).querySelectorAll('[data-date-field]:not([data-bound])'), function (f) {
+      f.setAttribute('data-bound', '');
+      var cal = f.querySelector('.df-cal'), nat = f.querySelector('.df-native');
+      if (!cal || !nat || typeof nat.showPicker !== 'function') return;
+      cal.hidden = false;
+      var ins = f.querySelectorAll('.input');
+      if (f.hasAttribute('data-past')) nat.max = new Date().toISOString().slice(0, 10);
+      f.querySelector('.df-btn').addEventListener('click', function () {
+        var d = ins[0].value, m = ins[1].value, y = ins[2].value;
+        if (/^\d{4}$/.test(y) && m && d) nat.value = y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+        try { nat.showPicker(); } catch (e) { nat.focus(); }
+      });
+      nat.addEventListener('change', function () {
+        if (!nat.value) return;
+        var p = nat.value.split('-');
+        ins[0].value = String(+p[2]); ins[1].value = String(+p[1]); ins[2].value = p[0];
+        ins[2].focus();
+      });
+    });
+  };
+
+  // Date fields are drawn by apply, sign up and other scripts: bind any new ones as they appear
+  if (window.MutationObserver) new MutationObserver(function () { window.CS.bindDates(); }).observe(document.documentElement, { childList: true, subtree: true });
+
   function signOut() {
     clearDevice();
     location.href = 'index.html?signedout=1';
