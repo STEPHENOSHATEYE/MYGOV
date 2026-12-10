@@ -329,6 +329,7 @@
   --focus: var(--nds-color-border-focus);
   --white: #FFFFFF;
   --nds-radius-050: 8px; /* MYGOV • NG: NDS default is 4px, softened to 8px */
+  --nds-radius-025: 8px; /* MYGOV • NG: no corners under 8px */
   --radius: var(--nds-radius-050);
   --radius-lg: var(--nds-radius-100);
   --shadow: 0 1px 2px rgba(10, 61, 36, .06), 0 4px 16px rgba(10, 61, 36, .06);
@@ -719,7 +720,7 @@ details.faq .answer > :last-child { margin-bottom: 0; }
 
 /* Tabs (segmented) */
 .segmented { display: inline-flex; flex-wrap: wrap; gap: 4px; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 4px; }
-.segmented button, .segmented a { min-height: 40px; padding: 0 16px; border-radius: 2px; border: 0; background: none; font: inherit; font-weight: 600; color: var(--secondary); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
+.segmented button, .segmented a { min-height: 40px; padding: 0 16px; border-radius: var(--radius); border: 0; background: none; font: inherit; font-weight: 600; color: var(--secondary); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
 .segmented [aria-selected="true"], .segmented [aria-pressed="true"] { background: var(--green-dark); color: var(--white); }
 .filter-bar { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: end; margin-bottom: 20px; }
 .result-count { color: var(--secondary); margin: 0 0 12px; }
@@ -974,7 +975,7 @@ button.az-chip:disabled { color: var(--nds-color-text-secondary); background: va
 .hc-steps li { border-top: 5px solid var(--border); padding-top: 8px; }
 .hc-steps li.ok { border-color: var(--green); color: var(--green-deep); }
 .hc-steps li.now { border-color: var(--amber-ring); color: var(--amber-text); }
-.hc-sms { background: var(--tint); border-radius: 12px 12px 12px 4px; padding: 12px 14px; font-size: .9375rem; }
+.hc-sms { background: var(--tint); border-radius: 12px 12px 12px 8px; padding: 12px 14px; font-size: .9375rem; }
 
 h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, main:focus, [tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
 @media (max-width: 767px) {
