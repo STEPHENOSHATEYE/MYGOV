@@ -1791,3 +1791,11 @@ select.input, .who-filter select {
 }
 .auth-skyline { display: none; }
 @media (min-width: 1024px) { .auth-brand .auth-skyline { display: block; } }
+/* 10 Dec: sign-up actions span the full form width, like the sign-in form */
+.su-actions { justify-content: stretch; }
+.su-actions .btn { flex: 1 1 0; min-width: 0; }
+/* 10 Dec: "Just checking an application?" sits at the bottom of the panel, under the skyline */
+@media (min-width: 1024px) {
+  .auth-brand .auth-skyline { order: 1; margin: auto -40px 0; height: 220px; }
+  .auth-brand .auth-fact { order: 2; margin-top: -36px; position: relative; z-index: 1; box-shadow: 0 8px 24px rgba(16, 24, 40, .08); }
+}
