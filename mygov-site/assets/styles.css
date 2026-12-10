@@ -1685,3 +1685,16 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 @media (max-width: 480px) { .su-actions .btn { flex: 1; min-width: 0; } }
 .auth-found { background: var(--tint); border: 1px solid var(--green); border-radius: var(--radius); padding: 10px 14px; }
 .apply-svc { margin: 0 0 6px; color: var(--secondary); font-size: .9375rem; }
+
+/* A to Z chips: clear selected and disabled states (10 Dec, Alex's Figma) */
+.az-chip[aria-pressed="true"], button.az-chip[aria-pressed="true"]:hover { background: var(--green); border-color: var(--green); color: var(--nds-color-text-white); }
+.az-chip[aria-disabled="true"], button.az-chip:disabled, button.az-chip:disabled:hover {
+  color: var(--nds-color-text-disabled); background: transparent; border: 1px solid var(--border); border-style: solid; cursor: not-allowed; font-weight: 500; }
+/* All services tabs fill the width on phones */
+@media (max-width: 767px) {
+  .tabs-row { display: block; }
+  .tabs-row .tabs { width: 100%; }
+  .tabs-row .tabs [role="tab"] { flex: 1 1 0; padding: 0 8px; justify-content: center; text-align: center; }
+  .who-filter { padding: 12px 0; border-top: 1px solid var(--border-default); }
+  .who-filter select { flex: 1; min-width: 0; }
+}
