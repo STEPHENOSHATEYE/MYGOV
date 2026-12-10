@@ -1698,3 +1698,5 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
   .who-filter { padding: 12px 0; border-top: 1px solid var(--border-default); }
   .who-filter select { flex: 1; min-width: 0; }
 }
+.glance-track { margin: 0; }
+@media (max-width: 1023px) { .glance-track { text-align: center; } }
