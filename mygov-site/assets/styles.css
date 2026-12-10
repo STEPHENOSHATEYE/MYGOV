@@ -1783,3 +1783,11 @@ select.input, .who-filter select {
 /* Browser autofill paints fields pale blue; keep them white */
 .input:-webkit-autofill, .input:-webkit-autofill:hover, .input:-webkit-autofill:focus { -webkit-box-shadow: inset 0 0 0 100px var(--white); -webkit-text-fill-color: var(--text); }
 .ask-lang select { border-radius: 8px; }
+/* Sign-in panel: Alex's skyline along the bottom, same art and sky colour as the home hero (10 Dec) */
+@media (min-width: 1024px) {
+  .auth-brand { background: #F2F8F4; overflow: hidden; }
+  .auth-skyline { display: block; margin: auto -40px -40px; width: calc(100% + 80px); max-width: none; height: 230px; object-fit: cover; object-position: 50% 100%;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%); mask-image: linear-gradient(to bottom, transparent, #000 22%); }
+}
+.auth-skyline { display: none; }
+@media (min-width: 1024px) { .auth-brand .auth-skyline { display: block; } }
