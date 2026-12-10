@@ -1650,3 +1650,6 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .id-facts dt { font-size: .8125rem; color: var(--secondary); }
 .id-facts dd { margin: 2px 0 0; font-weight: 600; word-break: break-word; }
 @media (max-width: 1023px) { .id-facts .id-wide { grid-column: 1 / -1; order: 9; } }
+.footer-slim { padding: 16px 0; }
+.footer-slim .footer-legal { margin: 0; }
+.auth-brand-h { margin-top: 8px; }
