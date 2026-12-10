@@ -61,14 +61,8 @@ document.addEventListener('DOMContentLoaded', function () {
   function top(screen) {
     var prev = prevOf(screen), steps = formSteps(), n = steps.indexOf(screen);
     var back = prev ? '<a class="back-link" href="#' + prev + '">Back</a>' : '<a class="back-link" href="service-' + svc.id + '.html">Back to ' + esc(svc.short.toLowerCase()) + '</a>';
-    var prog = '';
-    if (n > -1) {
-      var pct = Math.round(((n + 1) / steps.length) * 100);
-      prog = '<div class="progress"><span class="progress-label">Step ' + (n + 1) + ' of ' + steps.length + '</span>' +
-        '<div class="progress-bar" aria-hidden="true"><span style="width:' + pct + '%"></span></div></div>';
-    }
     var saved = S.verified ? '<span class="saved-note">Saved on this device' + (S.ref ? ' · ' + esc(S.ref) : '') + '</span>' : '';
-    return '<div class="apply-top">' + back + saved + '</div><p class="hint" style="margin:0 0 6px">' + esc(svc.name) + '</p>' + prog;
+    return '<div class="apply-top">' + back + saved + '</div><p class="apply-svc">' + esc(svc.name) + '</p>';
   }
   function errorSummary(errs) {
     if (!errs.length) return '';
@@ -102,10 +96,11 @@ document.addEventListener('DOMContentLoaded', function () {
       return '<label class="radio"><input type="radio" name="' + name + '" value="' + o[0] + '" id="' + name + (k ? '-' + k : '') + '"' + (val === o[0] ? ' checked' : '') + '><span>' + o[1] + '</span></label>';
     }).join('');
     var html = top('check-' + i) + errorSummary(errs || []) +
-      '<form novalidate><p class="hint">Check before you start · Question ' + (i + 1) + ' of ' + svc.check.length + '</p>' +
+      '<form novalidate>' +
       fieldWrap(name, err, '<fieldset' + (err ? ' aria-describedby="' + name + '-error"' : '') + '><legend><h1 class="q-title">' + esc(c.q) + '</h1></legend>' + errMsg(err, name) +
         '<div class="radios">' + radios + '</div></fieldset>') +
-      '<button class="btn btn-primary" type="submit">Continue</button></form>';
+      '<button class="btn btn-primary" type="submit">Continue</button></form>' +
+      (c.help ? '<div class="card apply-help"><h2>' + esc(c.help[0]) + '</h2><p>' + esc(c.help[1]) + '</p></div>' : '');
     paint(html, c.q, errs);
     root.querySelector('form').addEventListener('submit', function (e) {
       e.preventDefault();

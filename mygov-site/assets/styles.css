@@ -1653,3 +1653,35 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .footer-slim { padding: 16px 0; }
 .footer-slim .footer-legal { margin: 0; }
 .auth-brand-h { margin-top: 8px; }
+
+/* Apply: no progress bar, plain radios, helper card (10 Dec, Alex's mock) */
+#apply-root .radios { gap: 4px; }
+#apply-root .radio { border: 0; background: none; padding: 8px 0; min-height: 44px; align-items: center; border-radius: 0; }
+#apply-root .radio:has(input:checked) { background: none; }
+#apply-root .radio span { font-size: 1.125rem; }
+#apply-root .radio span small { font-size: .9375rem; }
+.apply-help { margin-top: 24px; }
+.apply-help h2 { font-size: 1.125rem; margin: 0 0 6px; }
+.apply-help p { margin: 0; color: var(--secondary); }
+
+/* Create an account: centred column with a 3-step tracker (10 Dec, after eCitizen) */
+.auth-solo { display: flex; justify-content: center; padding-top: 40px; padding-bottom: 64px; }
+.auth-solo .auth-form { max-width: 480px; }
+.su-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.su-head h1 { font-size: 2rem; margin: 0; }
+.su-type { color: var(--secondary); font-size: .9375rem; }
+.su-steps { list-style: none; margin: 24px 0 32px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
+.su-step { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.su-step:not(:first-child)::before { content: ""; position: absolute; top: 15px; right: calc(50% + 20px); width: calc(100% - 40px); height: 2px; background: var(--border-default); }
+.su-done:not(:first-child)::before, .su-now:not(:first-child)::before { background: var(--green); }
+.su-dot { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; border: 2px solid var(--border-default); background: var(--white); color: var(--secondary); font-weight: 700; font-size: .875rem; }
+.su-dot svg { width: 18px; height: 18px; }
+.su-now .su-dot { border-color: var(--green); color: var(--green); box-shadow: 0 0 0 4px var(--tint); }
+.su-done .su-dot { border-color: var(--green); background: var(--green); color: var(--nds-color-text-white); }
+.su-label { font-size: .875rem; font-weight: 600; color: var(--secondary); }
+.su-now .su-label, .su-done .su-label { color: var(--text); }
+.su-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 8px; }
+.su-actions .btn { min-width: 120px; justify-content: center; }
+@media (max-width: 480px) { .su-actions .btn { flex: 1; min-width: 0; } }
+.auth-found { background: var(--tint); border: 1px solid var(--green); border-radius: var(--radius); padding: 10px 14px; }
+.apply-svc { margin: 0 0 6px; color: var(--secondary); font-size: .9375rem; }
