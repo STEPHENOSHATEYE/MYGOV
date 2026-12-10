@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', function () {
       '<button class="btn btn-primary btn-block" type="submit">Continue</button>' +
       '<p class="demo-note">Demo: use 0803 000 0021 to sign in as Hauwa Yusuf.</p></form>' +
       '<div class="auth-or"><span>New to MYGOV • NG?</span></div>' +
-      '<a class="btn btn-primary btn-block" href="' + esc(regHref) + '" id="side-register">Create an account</a>';
+      '<a class="btn btn-secondary btn-block" href="' + esc(regHref) + '" id="side-register">Create an account</a>';
     if (errors) A.focusTop(root);
     document.getElementById('si-form').addEventListener('submit', function (e) {
       e.preventDefault();
