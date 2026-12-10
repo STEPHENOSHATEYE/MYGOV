@@ -1552,3 +1552,21 @@ html.chat-is-open { overflow: hidden; }
 .nds-stepper__step--error .nds-stepper__icon { width: 18px; height: 18px; }
 .nds-stepper--vertical .nds-stepper__step:last-child .nds-stepper__connector { display: none; }
 [tabindex="-1"]:focus:not(:focus-visible), h1[tabindex="-1"]:focus { outline: none; box-shadow: none; }
+
+/* Header search as a dialog (like eCitizen and Figma's help centre) */
+.search-modal { position: fixed; inset: 0; z-index: 80; background: rgba(23,23,23,.5); display: flex; justify-content: center; align-items: flex-start; padding: 12vh 16px 16px; }
+.search-modal[hidden] { display: none; }
+html.search-is-open { overflow: hidden; }
+.search-modal-box { width: min(720px, 100%); background: var(--white); border-radius: 16px; padding: 20px 20px 14px; box-shadow: 0 24px 64px rgba(23,23,23,.28); }
+.search-modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.search-modal-head label { font-weight: 700; font-size: 1.125rem; }
+.search-modal .search-form { margin: 0; max-width: none; }
+.search-modal-hint { margin: 10px 0 0; font-size: .8125rem; color: var(--secondary); text-align: right; }
+@media (max-width: 600px) {
+  .search-modal { padding: 0; }
+  .search-modal-box { border-radius: 0 0 16px 16px; padding: 14px 14px 12px; }
+  .search-modal-hint { display: none; }
+}
+html.search-is-open .assistant-bar, html.chat-is-open .assistant-bar { display: none; }
+/* Browsers' own clear (×) isn't a Hugeicon; hide it */
+input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }

@@ -191,10 +191,24 @@
 
     // Search panel
     var st = document.querySelector('[data-search-toggle]'), sp = document.getElementById('search-panel');
-    if (st && sp) st.addEventListener('click', function () {
-      var open = sp.hidden; sp.hidden = !open; st.setAttribute('aria-expanded', String(open));
-      if (open) document.getElementById('site-q').focus();
-    });
+    /* Search opens as a dialog over the page, like eCitizen and Figma's help centre */
+    if (st && sp) {
+      var setSearch = function (open) {
+        sp.hidden = !open; st.setAttribute('aria-expanded', String(open));
+        html.classList.toggle('search-is-open', open);
+        if (open) document.getElementById('site-q').focus(); else st.focus();
+      };
+      st.addEventListener('click', function () { setSearch(sp.hidden); });
+      sp.querySelector('[data-search-close]').addEventListener('click', function () { setSearch(false); });
+      sp.addEventListener('click', function (e) { if (e.target === sp) setSearch(false); });
+      sp.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { if (!document.querySelector('#search-panel .suggest:not([hidden])')) setSearch(false); return; }
+        if (e.key !== 'Tab') return;
+        var f = [].filter.call(sp.querySelectorAll('button, input, a[href]'), function (el) { return el.offsetParent !== null; });
+        if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+      });
+    }
 
     // Accessibility settings, saved on this device
     function a11y() { try { return JSON.parse(localStorage.getItem('cs.a11y')) || {}; } catch (e) { return {}; } }

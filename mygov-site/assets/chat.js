@@ -65,7 +65,9 @@ document.addEventListener('DOMContentLoaded', function () {
       }).observe(anchor);
     }
   }
-  document.body.appendChild(launcher); document.body.appendChild(scrim); document.body.appendChild(panel);
+  /* No floating "Ask for help" button: pages with the dock use it, and form pages stay calm (as in the Figma). */
+  if (docked) document.body.appendChild(launcher);
+  document.body.appendChild(scrim); document.body.appendChild(panel);
   var log = panel.querySelector('#chat-log'), chips = panel.querySelector('#chat-chips'), input = panel.querySelector('#chat-input');
   var side = panel.querySelector('#chat-side'), menuBtn = panel.querySelector('.chat-menu'), title = panel.querySelector('#chat-title');
   var historyNav = panel.querySelector('#chat-history'), findInput = panel.querySelector('#chat-find'), send = panel.querySelector('.ask-send');
