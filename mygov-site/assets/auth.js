@@ -31,7 +31,7 @@
   function dateField(o, errors) {
     var err = errFor(errors, o.id + '-day'), v = o.value || {};
     var inv = err ? ' aria-invalid="true"' : '';
-    var months = '<option value="">Month</option>' + MONTHS.map(function (m, i) {
+    var months = '<option value="" class="ph">Month</option>' + MONTHS.map(function (m, i) {
       return '<option value="' + (i + 1) + '"' + (String(v.month) === String(i + 1) ? ' selected' : '') + '>' + m + '</option>'; }).join('');
     return '<div class="field' + (err ? ' field-error' : '') + '"><fieldset role="group"' + (err ? ' aria-describedby="' + o.id + '-error"' : '') + '>' +
       '<legend class="label">' + esc(o.label) + '</legend>' +

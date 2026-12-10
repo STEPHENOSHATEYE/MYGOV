@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var e = (errors || []).filter(function (x) { return x.id === id; })[0];
     return '<div class="field' + (e ? ' field-error' : '') + '"><label for="' + id + '">' + esc(label) + '</label>' +
       (e ? '<span class="error-message" id="' + id + '-error"><span class="visually-hidden">Error:</span>' + esc(e.msg) + '</span>' : '') +
-      '<select class="input" id="' + id + '"' + (e ? ' aria-describedby="' + id + '-error" aria-invalid="true"' : '') + '><option value="">' + ph + '</option>' +
+      '<select class="input" id="' + id + '"' + (e ? ' aria-describedby="' + id + '-error" aria-invalid="true"' : '') + '><option value="" class="ph">' + ph + '</option>' +
       list.map(function (n) { return '<option' + (value === n ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join('') + '</select></div>';
   }
   function val(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; }

@@ -200,7 +200,7 @@ document.addEventListener('DOMContentLoaded', function () {
         '<textarea class="input" id="' + q.id + '" maxlength="1000"' + (desc ? ' aria-describedby="' + desc + '"' : '') + '>' + esc(a || '') + '</textarea>';
     } else if (q.type === 'select') {
       inner = '<h1><label class="q-title" for="' + q.id + '">' + esc(title) + '</label></h1>' + hint + errMsg(main, q.id) +
-        '<select class="input" id="' + q.id + '"' + (desc ? ' aria-describedby="' + desc + '"' : '') + '><option value="">Choose one</option>' +
+        '<select class="input" id="' + q.id + '"' + (desc ? ' aria-describedby="' + desc + '"' : '') + '><option value="" class="ph">Choose one</option>' +
         q.options.map(function (o) { return '<option' + (a === o ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select>';
     } else if (q.type === 'radio') {
       inner = '<fieldset' + (desc ? ' aria-describedby="' + desc + '"' : '') + '><legend><h1 class="q-title">' + esc(title) + '</h1></legend>' + hint + errMsg(main, q.id) + '<div class="radios">' +
