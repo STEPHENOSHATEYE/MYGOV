@@ -298,3 +298,19 @@
     });
   });
 })();
+/* 10 Dec: sideways-scrolling chip rows (touch swipe is native; adds edge fades, mouse wheel and mouse drag) */
+(function () {
+  function init(row) {
+    function edges() { var max = row.scrollWidth - row.clientWidth - 1; row.classList.toggle('at-start', row.scrollLeft <= 1); row.classList.toggle('at-end', row.scrollLeft >= max); }
+    row.addEventListener('scroll', edges, { passive: true }); window.addEventListener('resize', edges); edges();
+    row.addEventListener('wheel', function (e) { if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && row.scrollWidth > row.clientWidth) { var before = row.scrollLeft; row.scrollLeft += e.deltaY; if (row.scrollLeft !== before) e.preventDefault(); } }, { passive: false });
+    var down = false, moved = false, x0 = 0, s0 = 0;
+    row.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse' || e.button !== 0) return; down = true; moved = false; x0 = e.clientX; s0 = row.scrollLeft; });
+    window.addEventListener('pointermove', function (e) { if (!down) return; var dx = e.clientX - x0; if (!moved && Math.abs(dx) > 5) { moved = true; row.classList.add('dragging'); } if (moved) row.scrollLeft = s0 - dx; });
+    window.addEventListener('pointerup', function () { if (!down) return; down = false; setTimeout(function () { row.classList.remove('dragging'); }, 0); });
+    row.addEventListener('click', function (e) { if (moved) { e.preventDefault(); moved = false; } }, true);
+    row.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  }
+  function go() { document.querySelectorAll('[data-chip-scroll]').forEach(init); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
