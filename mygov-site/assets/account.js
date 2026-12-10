@@ -62,9 +62,9 @@ document.addEventListener('DOMContentLoaded', function () {
       '<p>' + esc(s0.short) + ' ' + esc(a0.ref) + ': ' + esc(a0.query ? a0.query.reason.split('.')[0].toLowerCase() : 'an officer needs something from you') + '. ' +
       (a0.query ? 'Do this by ' + CS.fmtDate(a0.query.due) + '.' : '') + '</p><a href="track.html?ref=' + encodeURIComponent(a0.ref) + '&me=1">Fix this now</a></div>';
   }
+  // "Find a service" lives in the side card; the list only offers it when it's empty
   var appsPanel = banner + (apps.length ? '<ul class="service-list">' + apps.map(appRow).join('') + '</ul>' :
-    '<p>You haven’t applied for anything yet.</p>') +
-    '<p class="btn-row" style="margin-top:20px"><a class="btn btn-primary" href="services.html">Find a service</a></p>';
+    '<p>You haven’t applied for anything yet. Use “Find a service” to start.</p>');
   var notesPanel = '<ul class="notice-list">' + notes.map(function (n) {
     return '<li class="notice"><span class="icon-circle">' + CS.svg('bell') + '</span><div><time datetime="' + n.date + '">' + CS.fmtDate(n.date) + '</time>' +
       '<strong>' + esc(n.svc) + ' · ' + esc(n.ref) + '</strong><p>' + esc(n.text) + '</p></div></li>';
