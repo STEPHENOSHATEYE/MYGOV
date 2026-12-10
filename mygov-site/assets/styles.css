@@ -1570,3 +1570,8 @@ html.search-is-open { overflow: hidden; }
 html.search-is-open .assistant-bar, html.chat-is-open .assistant-bar { display: none; }
 /* Browsers' own clear (×) isn't a Hugeicon; hide it */
 input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
+/* Phones and tablets: "At a glance" sits at the top of service pages, right under the title (Figma annotation) */
+@media (max-width: 1023px) {
+  .layout > .aside-sticky { order: -1; }
+  .aside-sticky .btn-start.btn-secondary { background: var(--green); color: var(--nds-color-text-white); border-color: var(--green); }
+}
