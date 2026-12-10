@@ -65,7 +65,7 @@ document.addEventListener('DOMContentLoaded', function () {
     return '<div class="apply-top">' + back + saved + '</div><p class="apply-svc">' + esc(svc.name) + '</p>';
   }
   function errorSummary(errs) {
-    if (!errs.length) return '';
+    if (errs.length < 2) return ''; // one error: the message at the field is enough, and focus goes to the field
     return '<div class="error-summary" role="alert" tabindex="-1" aria-labelledby="es-title"><h2 id="es-title">There is a problem</h2><ul>' +
       errs.map(function (e) { return '<li><a href="#' + e.id + '">' + esc(e.msg) + '</a></li>'; }).join('') + '</ul></div>';
   }
@@ -73,7 +73,9 @@ document.addEventListener('DOMContentLoaded', function () {
     root.innerHTML = html;
     document.title = (errs && errs.length ? 'Error: ' : '') + title + ' | ' + svc.short + ' | MyGov NG';
     var es = root.querySelector('.error-summary');
-    var h = es || root.querySelector('h1');
+    var one = !es && errs && errs.length === 1 ? document.getElementById(errs[0].id) : null;
+    if (one && !/^(INPUT|SELECT|TEXTAREA)$/.test(one.tagName)) one = one.querySelector('input, select, textarea') || one;
+    var h = es || one || root.querySelector('h1');
     if (h) { if (!h.hasAttribute('tabindex')) h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: false }); }
     window.scrollTo(0, 0);
     root.querySelectorAll('.error-summary a').forEach(function (a) {

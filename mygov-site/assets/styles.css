@@ -1706,3 +1706,15 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .summary-list { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 4px 20px; }
 .summary-list > div:last-child { border-bottom: 0; }
 @media (min-width: 768px) { .summary-list { padding: 4px 24px; } }
+
+/* Softer errors (10 Dec, Alex): NDS error tint for the summary, no thick bar beside fields */
+.error-summary { display: grid; grid-template-columns: 24px 1fr; column-gap: 12px; background: var(--nds-color-status-error-bg); border: 1px solid var(--nds-color-status-error-border); border-radius: var(--radius); padding: 16px 18px; }
+.error-summary::before { content: ""; grid-row: 1 / span 2; width: 22px; height: 22px; margin-top: 2px; background: var(--error);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 8V12'/%3E%3Cpath d='M12.125 15.75H12M12.25 15.75C12.25 15.8881 12.1381 16 12 16C11.8619 16 11.75 15.8881 11.75 15.75C11.75 15.6119 11.8619 15.5 12 15.5C12.1381 15.5 12.25 15.6119 12.25 15.75Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 8V12'/%3E%3Cpath d='M12.125 15.75H12M12.25 15.75C12.25 15.8881 12.1381 16 12 16C11.8619 16 11.75 15.8881 11.75 15.75C11.75 15.6119 11.8619 15.5 12 15.5C12.1381 15.5 12.25 15.6119 12.25 15.75Z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.error-summary h2 { color: var(--text); font-size: 1.0625rem; margin: 0 0 6px; }
+.error-summary ul { margin: 0; padding-left: 1.1em; }
+.error-summary a { color: var(--error); font-weight: 500; }
+.field-error { border-left: 0; padding-left: 0; }
+.field-error .input, .field-error select.input { border-color: var(--error); box-shadow: inset 0 0 0 1px var(--error); }
+.error-message { font-weight: 600; font-size: .9375rem; }

@@ -31,9 +31,11 @@ document.addEventListener('DOMContentLoaded', function () {
     if (errs.length) {
       var first = form.querySelector('input[name="type"]'); if (first && !first.id) first.id = 'stype';
       errs.forEach(function (x) { setErr(x[0], x[1], x[2]); });
-      box.innerHTML = '<div class="error-summary" role="alert" tabindex="-1"><h2>There is a problem</h2><ul>' +
-        errs.map(function (x) { return '<li><a href="#' + x[1] + '">' + esc(x[2]) + '</a></li>'; }).join('') + '</ul></div>';
-      box.firstChild.focus();
+      if (errs.length > 1) {
+        box.innerHTML = '<div class="error-summary" role="alert" tabindex="-1"><h2>There is a problem</h2><ul>' +
+          errs.map(function (x) { return '<li><a href="#' + x[1] + '">' + esc(x[2]) + '</a></li>'; }).join('') + '</ul></div>';
+        box.firstChild.focus();
+      } else { box.innerHTML = ''; var one = document.getElementById(errs[0][1]); if (one) one.focus(); }
       return;
     }
     var prefix = { complaint: 'CP', enquiry: 'EN', feedback: 'FB' }[type];

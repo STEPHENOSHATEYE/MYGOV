@@ -5,7 +5,7 @@
 
   // errors: [{id, msg}] in page order
   function summary(errors) {
-    if (!errors || !errors.length) return '';
+    if (!errors || errors.length < 2) return ''; // one error: shown at the field only
     return '<div class="error-summary" role="alert" tabindex="-1"><h2>There is a problem</h2><ul>' +
       errors.map(function (e) { return '<li><a href="#' + e.id + '">' + esc(e.msg) + '</a></li>'; }).join('') + '</ul></div>';
   }
@@ -67,7 +67,7 @@
   function email(v) { var t = String(v || '').trim(); return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(t) ? t.toLowerCase() : ''; }
   function prettyPhone(p) { return /^0\d{10}$/.test(p) ? p.replace(/^(\d{4})(\d{3})(\d{4})$/, '$1 $2 $3') : p; }
   function focusTop(root) {
-    var s = root.querySelector('.error-summary') || root.querySelector('h1, h2');
+    var s = root.querySelector('.error-summary') || root.querySelector('.field-error input, .field-error select, .field-error textarea') || root.querySelector('h1, h2');
     if (s) { if (!s.hasAttribute('tabindex')) s.setAttribute('tabindex', '-1'); s.focus(); }
   }
   function codeField(errors) {

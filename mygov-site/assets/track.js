@@ -17,9 +17,11 @@ document.addEventListener('DOMContentLoaded', function () {
       f[0].querySelector('.hint').insertAdjacentHTML('afterend', '<span class="error-message" id="' + e.id + '-error"><span class="visually-hidden">Error:</span>' + esc(e.msg) + '</span>');
       f[1].setAttribute('aria-describedby', f[2] + ' ' + e.id + '-error');
     });
-    errBox.innerHTML = '<div class="error-summary" role="alert" tabindex="-1"><h2>There is a problem</h2><ul>' +
-      list.map(function (e) { return '<li><a href="#' + e.id + '">' + esc(e.msg) + '</a></li>'; }).join('') + '</ul></div>';
-    errBox.firstChild.focus();
+    if (list.length > 1) {
+      errBox.innerHTML = '<div class="error-summary" role="alert" tabindex="-1"><h2>There is a problem</h2><ul>' +
+        list.map(function (e) { return '<li><a href="#' + e.id + '">' + esc(e.msg) + '</a></li>'; }).join('') + '</ul></div>';
+      errBox.firstChild.focus();
+    } else { errBox.innerHTML = ''; var one = document.getElementById(list[0].id); if (one) one.focus(); }
     document.title = 'Error: Track an application | MyGov NG';
   }
   function clearError() {
