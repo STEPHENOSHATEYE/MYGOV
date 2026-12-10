@@ -1794,8 +1794,9 @@ select.input, .who-filter select {
 /* 10 Dec: sign-up actions span the full form width, like the sign-in form */
 .su-actions { justify-content: stretch; }
 .su-actions .btn { flex: 1 1 0; min-width: 0; }
-/* 10 Dec: skyline flush along the bottom edge; "Just checking an application?" card sits low, overlapping the skyline's sky */
+/* 10 Dec (Alex): skyline is the panel's bottom background; the tracking card floats on top of it at the bottom */
 @media (min-width: 1024px) {
-  .auth-brand .auth-fact { margin-top: auto; position: relative; z-index: 1; box-shadow: 0 8px 24px rgba(16, 24, 40, .08); }
-  .auth-brand .auth-skyline { margin: -72px -40px -40px; height: 260px; }
+  .auth-brand { position: relative; }
+  .auth-brand .auth-skyline { margin: auto -40px -40px; height: 260px; }
+  .auth-brand .auth-fact { position: absolute; left: 40px; right: 40px; bottom: 32px; margin: 0; z-index: 1; box-shadow: 0 8px 24px rgba(16, 24, 40, .12); }
 }
