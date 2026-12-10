@@ -1701,3 +1701,8 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 }
 .glance-track { margin: 0; }
 @media (max-width: 1023px) { .glance-track { text-align: center; } }
+
+/* Check your answers: the list sits in a card (10 Dec) */
+.summary-list { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 4px 20px; }
+.summary-list > div:last-child { border-bottom: 0; }
+@media (min-width: 768px) { .summary-list { padding: 4px 24px; } }

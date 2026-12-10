@@ -209,7 +209,7 @@ document.addEventListener('DOMContentLoaded', function () {
     } else if (q.type === 'name') {
       a = a || {};
       inner = '<fieldset' + (desc ? ' aria-describedby="' + desc + '"' : '') + '><legend><h1 class="q-title">' + esc(title) + '</h1></legend>' + hint + errMsg(main, q.id) +
-        part('first', 'First name', a.first, err.first) + part('middle', 'Middle name (optional)', a.middle) + part('last', 'Surname', a.last, err.last) + '</fieldset>';
+        part('first', 'First name', a.first, err.first) + part('middle', 'Middle name (optional)', a.middle) + part('last', 'Last name', a.last, err.last) + '</fieldset>';
     } else if (q.type === 'date') {
       a = a || {};
       inner = '<fieldset' + (desc ? ' aria-describedby="' + desc + '"' : '') + ' role="group"><legend><h1 class="q-title">' + esc(title) + '</h1></legend>' + hint + errMsg(main, q.id) +
@@ -226,7 +226,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     function part(k, label, v, e) {
       return '<div class="field' + (e ? ' field-error' : '') + '" style="margin-bottom:16px"><label for="' + q.id + '-' + k + '">' + label + '</label>' + errMsg(e, q.id + '-' + k) +
-        '<input class="input" id="' + q.id + '-' + k + '" value="' + esc(v || '') + '" autocomplete="off" spellcheck="false"></div>';
+        '<input class="input" id="' + q.id + '-' + k + '" value="' + esc(v || '') + '" autocomplete="' + (q.id === 'fullName' ? { first: 'given-name', middle: 'additional-name', last: 'family-name' }[k] : 'off') + '" spellcheck="false"></div>';
     }
     function dpart(k, label, v, cls) {
       return '<div><label for="' + q.id + '-' + k + '">' + label + '</label><input class="input ' + cls + '" id="' + q.id + '-' + k + '" inputmode="numeric" maxlength="' + (k === 'y' ? 4 : 2) + '" value="' + esc(v || '') + '"></div>';
@@ -268,8 +268,10 @@ document.addEventListener('DOMContentLoaded', function () {
       if (!v) errs.push({ target: q.id, msg: 'Select an option' });
     } else if (q.type === 'name') {
       v = { first: el(q.id + '-first').value.trim(), middle: el(q.id + '-middle').value.trim(), last: el(q.id + '-last').value.trim() };
-      if (!v.first) errs.push({ key: 'first', target: q.id + '-first', msg: 'Enter the first name' });
-      if (!v.last) errs.push({ key: 'last', target: q.id + '-last', msg: 'Enter the surname' });
+      if (!(q.optional && !v.first && !v.middle && !v.last)) {
+        if (!v.first) errs.push({ key: 'first', target: q.id + '-first', msg: 'Enter the first name' });
+        if (!v.last) errs.push({ key: 'last', target: q.id + '-last', msg: 'Enter the last name' });
+      }
     } else if (q.type === 'date') {
       v = { d: el(q.id + '-d').value.trim(), m: el(q.id + '-m').value.trim(), y: el(q.id + '-y').value.trim() };
       var miss = ['d', 'm', 'y'].filter(function (k) { return !v[k]; }), names = { d: 'day', m: 'month', y: 'year' };
@@ -299,7 +301,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   function display(q, v) {
     if (v == null || v === '' ) return '<span class="hint" style="margin:0">Not given</span>';
-    if (q.type === 'name') return esc([v.first, v.middle, v.last].filter(Boolean).join(' '));
+    if (q.type === 'name') { var nm = [v.first, v.middle, v.last].filter(Boolean).join(' '); return nm ? esc(nm) : '<span class="hint" style="margin:0">Not given</span>'; }
     if (q.type === 'date') return esc(CS.fmtDate(v.y + '-' + String(v.m).padStart(2, '0') + '-' + String(v.d).padStart(2, '0')));
     if (q.type === 'radio') { var o = q.options.filter(function (x) { return x.value === v; })[0]; return esc(o ? o.label : v); }
     if (q.type === 'upload') return v.mode === 'now' ? esc(v.file) : 'You’ll upload it within 7 days';
