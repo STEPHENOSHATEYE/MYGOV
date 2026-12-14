@@ -244,7 +244,7 @@ document.addEventListener('DOMContentLoaded', function () {
       setChips(['Talk to a person', 'Check my status']); return;
     }
     if (/person|human|agent|officer|call|phone number|speak|talk/.test(t)) {
-      add('bot', '<p>Call our free help line on <a href="tel:08000000000">' + esc(D.helpline) + '</a>, Monday to Saturday, 8am to 6pm. Staff speak English, Hausa and Yoruba, and can fill in a form with you.</p><p>Or <a href="help.html#find-office">visit an office</a>.</p>'); return;
+      add('bot', '<p>Call our free help line on <a href="tel:08000000000">' + esc(D.helpline) + '</a>, Monday to Saturday, 8am to 6pm. Staff speak English, Hausa and Yoruba, and can fill in a form with you.</p><p>No data? Dial *000*00# from any phone. Or <a href="help.html#find-office">visit an office</a>.</p>'); return;
     }
     if (/office|address|located|visit/.test(t)) { add('bot', '<p>We have 4 offices: Unity Road, Market Street, Hospital Road and Station Road. All open Monday to Friday, 8am to 4pm. <a href="help.html#find-office">See office details</a>.</p>'); return; }
     if (/^(hi|hello|hey|good (morning|afternoon|evening)|sannu|salam|ina kwana)\b/.test(t)) { greet(); return; }
@@ -282,7 +282,7 @@ document.addEventListener('DOMContentLoaded', function () {
       return words.length && hits >= Math.max(1, Math.ceil(words.length / 2));
     })[0];
     if (faq) { add('bot', '<p>' + faq.a + '</p>', { source: { label: 'Help: ' + faq.q, href: 'help.html#faqs' } }); return; }
-    add('bot', '<p>Sorry, I don’t know that one. I only answer from this website, so I won’t guess.</p><p>Try saying what you need in a few words, like “renew my licence”, or call <a href="tel:08000000000">' + esc(D.helpline) + '</a>.</p>');
+    add('bot', '<p>Sorry, I don’t know that one. I only answer from this website, so I won’t guess.</p><p>Try saying what you need in a few words, like “renew my licence”, or <a href="services.html">browse all services</a>.</p>');
     setChips(['Check my status', 'Find a service', 'Talk to a person']);
   }
 });
