@@ -181,11 +181,81 @@
   };
 
   var LANG_NOTE = {
-    ha: 'Hausa: this page isn’t translated yet. For help in Hausa, call ',
-    yo: 'Yorùbá: this page isn’t translated yet. For help in Yorùbá, call ',
-    ig: 'Igbo: this page isn’t translated yet. For help, call ',
-    pcm: 'Pidgin: we never finish translate this page. For help, call '
+    ha: 'Fassarar gwaji ce. Wasu sassa suna cikin Turanci har yanzu. Don taimako a Hausa, kira ',
+    yo: 'Ìtumọ̀ àyẹ̀wò ni. Àwọn apá kan ṣì wà ní Gẹ̀ẹ́sì. Fún ìrànlọ́wọ́ ní Yorùbá, pe ',
+    ig: 'Nke a bụ ntụgharị nnwale. Akụkụ ụfọdụ ka dị n’asụsụ Bekee. Maka enyemaka, kpọọ ',
+    pcm: 'Na test translation. Some parts still dey for English. For help, call '
   };
+  var LANG_BACK = { ha: 'Koma Turanci', yo: 'Padà sí Gẹ̀ẹ́sì', ig: 'Laghachi na Bekee', pcm: 'Go back to English' };
+
+  /* Page translation. Dictionaries (assets/i18n-xx.js) map whole English phrases to the chosen
+     language and load only when picked. Text not in the dictionary stays in English. */
+  var I18N_ATTRS = ['placeholder', 'aria-label', 'title'];
+  var origText = typeof WeakMap === 'function' ? new WeakMap() : null;
+  var origAttr = origText ? new WeakMap() : null;
+  var curDict = null, observer = null, baseTitle = document.title;
+  function norm(t) { return t.replace(/\s+/g, ' ').trim(); }
+  function skip(el) {
+    if (!el || el.nodeType !== 1) return true;
+    if (/^(SCRIPT|STYLE|TEXTAREA|svg|path)$/.test(el.nodeName)) return true;
+    var l = el.closest('[lang]');
+    return (l && l !== document.documentElement) || !!el.closest('[data-no-i18n]');
+  }
+  function swapText(n) {
+    if (skip(n.parentNode)) return;
+    var o = origText.has(n) ? origText.get(n) : n.nodeValue;
+    var k = norm(o); if (!k) return;
+    var t = curDict && curDict[k];
+    if (t) {
+      origText.set(n, o);
+      var v = o.match(/^\s*/)[0] + t + o.match(/\s*$/)[0];
+      if (n.nodeValue !== v) n.nodeValue = v;
+    } else if (origText.has(n)) { n.nodeValue = o; origText.delete(n); }
+  }
+  function swapAttrs(el) {
+    if (skip(el)) return;
+    var saved = origAttr.get(el) || {};
+    I18N_ATTRS.forEach(function (a) {
+      if (!el.hasAttribute(a)) return;
+      var o = a in saved ? saved[a] : el.getAttribute(a);
+      var t = curDict && curDict[norm(o)];
+      if (t) { saved[a] = o; el.setAttribute(a, t); } else if (a in saved) { el.setAttribute(a, o); delete saved[a]; }
+    });
+    origAttr.set(el, saved);
+  }
+  function translateTree(root) {
+    if (!origText || !root) return;
+    if (root.nodeType === 3) { swapText(root); return; }
+    if (root.nodeType !== 1) return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false), n;
+    while ((n = w.nextNode())) swapText(n);
+    swapAttrs(root);
+    [].forEach.call(root.querySelectorAll('[placeholder],[aria-label],[title]'), swapAttrs);
+  }
+  function translatePage(l) {
+    var html = document.documentElement;
+    html.setAttribute('lang', l);
+    curDict = l === 'en' ? null : (window.CS_I18N || {})[l] || null;
+    translateTree(document.body);
+    var parts = baseTitle.split(' | ');
+    document.title = curDict && curDict[parts[0]] ? [curDict[parts[0]]].concat(parts.slice(1)).join(' | ') : baseTitle;
+    if (!observer && window.MutationObserver && origText) {
+      observer = new MutationObserver(function (list) {
+        if (!curDict) return;
+        list.forEach(function (m) { [].forEach.call(m.addedNodes, translateTree); });
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
+    }
+  }
+  function loadLang(l, done) {
+    if (l === 'en' || (window.CS_I18N || {})[l]) { done(); return; }
+    var v = (D && D.i18nVer && D.i18nVer[l]) || '';
+    var sc = document.createElement('script');
+    sc.src = 'assets/i18n-' + l + '.js' + (v ? '?v=' + v : '');
+    sc.onload = done; sc.onerror = done;
+    document.head.appendChild(sc);
+  }
+  window.CS.translate = function (root) { if (curDict) translateTree(root || document.body); };
 
   document.addEventListener('DOMContentLoaded', function () {
     var html = document.documentElement;
@@ -281,8 +351,9 @@
       var note = document.getElementById('lang-note');
       if (note) {
         note.hidden = l === 'en';
-        if (l !== 'en') note.firstChild.innerHTML = esc(LANG_NOTE[l]) + '<a href="tel:08000000000">' + esc(D.helpline) + '</a>. <button type="button" class="btn-link" data-lang="en">Back to English</button>';
+        if (l !== 'en') note.firstChild.innerHTML = '<span lang="' + l + '">' + esc(LANG_NOTE[l]) + '<a href="tel:08000000000">' + esc(D.helpline) + '</a>.</span> <button type="button" class="btn-link" data-lang="en" lang="' + l + '">' + esc(LANG_BACK[l]) + '</button>';
       }
+      loadLang(l, function () { if (lang() === l || l === 'en') translatePage(l); });
     }
     applyLang(lang());
     document.addEventListener('change', function (e) {
