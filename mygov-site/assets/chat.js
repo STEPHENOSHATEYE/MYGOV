@@ -270,7 +270,8 @@ document.addEventListener('DOMContentLoaded', function () {
       } else {
         h = '<p>The service you need is <strong>' + esc(svc.name) + '</strong>. ' + esc(svc.summary) + '</p><p>Fee: ' + esc(svc.feeText) + ' · Takes ' + esc(svc.timeText.toLowerCase()) + ' · ' + (svc.account ? 'Account needed' : 'No account needed') + '.</p>';
       }
-      add('bot', h, { actions: [{ label: svc.account ? 'Sign in to start' : 'Start application', href: (svc.account ? 'signin.html?next=apply.html%3Fservice%3D' : 'apply.html?service=') + svc.id, primary: true },
+      var mustSign = svc.account && !CS.user();
+      add('bot', h, { actions: [{ label: mustSign ? 'Sign in to start' : 'Start application', href: (mustSign ? 'signin.html?next=apply.html%3Fservice%3D' : 'apply.html?service=') + svc.id, primary: true },
         { label: 'See full guide', href: 'service-' + svc.id + '.html' }], source: { label: svc.name, href: 'service-' + svc.id + '.html' } });
       setChips(['What documents do I need?', 'How much is it?', 'How long does it take?', 'Who can apply?']);
       return;
