@@ -22,7 +22,7 @@
     var input = o.prefix
       ? '<div class="prefix-input"><span class="prefix">' + esc(o.prefix) + '</span><input class="input"' + attrs + '></div>'
       : '<input class="input' + (o.cls ? ' ' + o.cls : '') + '"' + attrs + '>';
-    return '<div class="field' + (err ? ' field-error' : '') + '"><label for="' + o.id + '">' + esc(o.label) + '</label>' +
+    return '<div class="field' + (err ? ' field-error' : '') + '"><label for="' + o.id + '"' + (o.labelCls ? ' class="' + o.labelCls + '"' : '') + '>' + esc(o.label) + '</label>' +
       (o.hint ? '<span class="hint" id="' + o.id + '-hint">' + o.hint + '</span>' : '') +
       (err ? '<span class="error-message" id="' + o.id + '-error"><span class="visually-hidden">Error:</span>' + esc(err) + '</span>' : '') +
       input + '</div>';
@@ -65,7 +65,7 @@
     if (s) { if (!s.hasAttribute('tabindex')) s.setAttribute('tabindex', '-1'); s.focus(); }
   }
   function codeField(errors) {
-    return field({ id: 'otp', label: 'Code', cls: 'code-input', attrs: ' inputmode="numeric" autocomplete="one-time-code" maxlength="6"' }, errors);
+    return field({ id: 'otp', label: 'Code', labelCls: 'visually-hidden', cls: 'code-input', attrs: ' inputmode="numeric" autocomplete="one-time-code" maxlength="6"' }, errors);
   }
 
   window.AUTH = { summary: summary, field: field, dateField: dateField, readDate: readDate, dateError: dateError, phone: phone,
