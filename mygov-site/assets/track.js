@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (app && !trusted && digits(app.phone) !== ph) app = null; // don't reveal that the reference exists
     if (!app) {
       out.innerHTML = '<div class="card"><h2>We can’t find that application</h2><p>Check the reference number and phone number in the text message we sent you. If you applied in the last hour, it may not show yet.</p>' +
-        '<p>Still can’t find it? <a href="signin.html">Sign in</a> to see all your applications, or call ' + esc(D.helpline) + '.</p></div>';
+        '<p>Still can’t find it? <a href="signin.html">Sign in</a> with your mobile number to see all your applications.</p></div>';
     } else {
       wrap.classList.add('is-result');
       out.innerHTML = render(app);

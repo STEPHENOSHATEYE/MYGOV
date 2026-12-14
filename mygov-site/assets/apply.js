@@ -119,8 +119,8 @@ document.addEventListener('DOMContentLoaded', function () {
       '<div class="callout"><p>' + c.no + '</p></div>' +
       '<h2 style="margin-top:32px">What you can do</h2><ul class="service-list">' +
       '<li><a class="service-row" href="#" data-open-chat><span class="body"><strong>Ask the assistant</strong><span class="meta">Tell it your situation and it will point you to the right service</span></span><span class="chevron" aria-hidden="true"></span></a></li>' +
-      '<li><a class="service-row" href="tel:08000000000"><span class="body"><strong>Call ' + esc(D.helpline) + '</strong><span class="meta">Free. Staff can tell you what to do next.</span></span><span class="chevron" aria-hidden="true"></span></a></li>' +
-      '<li><a class="service-row" href="#check-' + i + '"><span class="body"><strong>Change my answer</strong><span class="meta">If you chose the wrong option</span></span><span class="chevron" aria-hidden="true"></span></a></li></ul>';
+      '<li><a class="service-row" href="#check-' + i + '"><span class="body"><strong>Change my answer</strong><span class="meta">If you chose the wrong option</span></span><span class="chevron" aria-hidden="true"></span></a></li>' +
+      '<li><a class="service-row" href="tel:08000000000"><span class="body"><strong>Talk to someone: ' + esc(D.helpline) + '</strong><span class="meta">Free. Staff can tell you what to do next.</span></span><span class="chevron" aria-hidden="true"></span></a></li></ul>';
     paint(html, 'You can’t apply online yet');
   }
   function renderReady() {
@@ -136,6 +136,41 @@ document.addEventListener('DOMContentLoaded', function () {
       '<a class="btn btn-primary btn-start" href="#phone">Continue</a>';
     paint(html, 'You can apply');
   }
+  /* Carry on from another device: we text a link to the phone used. Calling is the fallback. */
+  var resumeOpen = false;
+  function resumeForm(errs, vals) {
+    errs = errs || {}; vals = vals || {};
+    return '<p>Enter your reference number and the phone you used. We’ll text you a link to carry on where you stopped.</p>' +
+      '<form class="resume-form" novalidate>' +
+      fieldWrap('r-ref', errs.ref, '<label class="label" for="r-ref">Reference number</label><span class="hint" id="r-ref-hint">For example, BC-2026-0048</span>' + errMsg(errs.ref, 'r-ref') +
+        '<input class="input" id="r-ref" autocomplete="off" spellcheck="false" value="' + esc(vals.ref || '') + '" aria-describedby="r-ref-hint' + (errs.ref ? ' r-ref-error' : '') + '">') +
+      fieldWrap('r-phone', errs.phone, '<label class="label" for="r-phone">Mobile number</label>' + errMsg(errs.phone, 'r-phone') +
+        '<div class="prefix-input"><span class="prefix">+234</span><input class="input" id="r-phone" type="tel" inputmode="tel" autocomplete="tel-national" value="' + esc(vals.phone || '') + '"' + (errs.phone ? ' aria-describedby="r-phone-error"' : '') + '></div>') +
+      '<button class="btn btn-secondary" type="submit">Text me a link</button></form>' +
+      '<p class="hint" style="margin-top:16px">Can’t do it online? Call free on <a href="tel:08000000000">' + esc(D.helpline) + '</a>.</p>';
+  }
+  function bindResume() {
+    var d = document.getElementById('resume'); if (!d) return;
+    d.addEventListener('toggle', function () { resumeOpen = d.open; });
+    var body = document.getElementById('resume-body');
+    body.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var ref = document.getElementById('r-ref').value.trim().toUpperCase().replace(/\s+/g, '');
+      var ph = document.getElementById('r-phone').value.replace(/[\s-]/g, '').replace(/^\+?234/, '0');
+      var errs = {};
+      if (!ref) errs.ref = 'Enter your reference number';
+      else if (!/^[A-Z]{2}-?\d{4}-?\d{4}$/.test(ref)) errs.ref = 'Enter a reference number like BC-2026-0048';
+      if (!ph) errs.phone = 'Enter the mobile number you used';
+      else if (!/^0[789][01]\d{8}$/.test(ph)) errs.phone = 'Enter a mobile number like 0803 123 4567';
+      if (errs.ref || errs.phone) {
+        body.innerHTML = resumeForm(errs, { ref: document.getElementById('r-ref').value, phone: document.getElementById('r-phone').value });
+        document.getElementById(errs.ref ? 'r-ref' : 'r-phone').focus(); return;
+      }
+      body.innerHTML = '<div class="callout" role="status" tabindex="-1"><p><strong>Check your phone</strong></p><p>If ' + esc(ref) + ' matches that number, we’ve texted a link to ' + esc(ph.slice(0, 4)) + ' ••• ' + esc(ph.slice(-4)) + '. Open it on this device to carry on. The link works for 24 hours.</p></div>' +
+        '<p class="hint" style="margin-top:16px">No text after 5 minutes? Call free on <a href="tel:08000000000">' + esc(D.helpline) + '</a>.</p>';
+      body.querySelector('.callout').focus();
+    });
+  }
   function renderPhone(errs) {
     var err = errs && errs[0] ? errs[0].msg : '';
     var html = top('phone') + errorSummary(errs || []) + '<form novalidate>' +
@@ -143,8 +178,9 @@ document.addEventListener('DOMContentLoaded', function () {
         '<span class="hint" id="phone-hint">We’ll text you a code to save your application, then your reference number and updates. Use any phone you can get messages on, even a family member’s.</span>' +
         errMsg(err, 'phone') + '<div class="prefix-input"><span class="prefix">+234</span><input class="input" id="phone" type="tel" inputmode="tel" autocomplete="tel-national" value="' + esc(S.phone) + '" aria-describedby="phone-hint' + (err ? ' phone-error' : '') + '"></div>') +
       '<button class="btn btn-primary" type="submit">Send code</button></form>' +
-      '<details class="faq" style="margin-top:32px"><summary>Already started an application?</summary><div class="answer"><p>Your answers are saved on the phone you used. To continue on this device, call ' + esc(D.helpline) + ' with your reference number and we’ll send you a link.</p></div></details>';
+      '<details class="faq" id="resume" style="margin-top:32px"' + (resumeOpen ? ' open' : '') + '><summary>Already started an application?</summary><div class="answer" id="resume-body">' + resumeForm() + '</div></details>';
     paint(html, 'What is your mobile number?', errs);
+    bindResume();
     root.querySelector('form').addEventListener('submit', function (e) {
       e.preventDefault();
       var raw = document.getElementById('phone').value.replace(/[\s-]/g, '').replace(/^\+?234/, '0');
