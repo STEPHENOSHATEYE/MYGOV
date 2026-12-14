@@ -82,7 +82,7 @@ document.addEventListener('DOMContentLoaded', function () {
     (u.nationality ? '<div><dt>Nationality</dt><dd>' + esc(u.nationality) + '</dd></div>' : '') +
     '<div><dt>Account type</dt><dd>' + who + '</dd></div></dl>' +
     '<p><button class="btn btn-secondary" type="button" data-signout>Sign out</button></p>' +
-    '<p class="hint">To change your name or ID number, contact the office that issued it. To change your phone number, call ' + esc(D.helpline) + '.</p>';
+    '<p class="hint">To change your name or ID number, contact the office that issued it. To change your phone number, <a href="support.html?type=enquiry">send us a request</a>. We’ll text a code to the new number to confirm it.</p>';
 
   var unread = Math.min(notes.length, 2);
   root.innerHTML =

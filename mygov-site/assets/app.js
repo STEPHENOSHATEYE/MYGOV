@@ -181,10 +181,10 @@
   };
 
   var LANG_NOTE = {
-    ha: 'Fassarar gwaji ce. Wasu sassa suna cikin Turanci har yanzu. Don taimako a Hausa, kira ',
-    yo: 'Ìtumọ̀ àyẹ̀wò ni. Àwọn apá kan ṣì wà ní Gẹ̀ẹ́sì. Fún ìrànlọ́wọ́ ní Yorùbá, pe ',
-    ig: 'Nke a bụ ntụgharị nnwale. Akụkụ ụfọdụ ka dị n’asụsụ Bekee. Maka enyemaka, kpọọ ',
-    pcm: 'Na test translation. Some parts still dey for English. For help, call '
+    ha: 'Fassarar gwaji ce. Wasu sassa suna cikin Turanci har yanzu. ',
+    yo: 'Ìtumọ̀ àyẹ̀wò ni. Àwọn apá kan ṣì wà ní Gẹ̀ẹ́sì. ',
+    ig: 'Nke a bụ ntụgharị nnwale. Akụkụ ụfọdụ ka dị n’asụsụ Bekee. ',
+    pcm: 'Na test translation. Some parts still dey for English. '
   };
   var LANG_BACK = { ha: 'Koma Turanci', yo: 'Padà sí Gẹ̀ẹ́sì', ig: 'Laghachi na Bekee', pcm: 'Go back to English' };
 
@@ -351,7 +351,7 @@
       var note = document.getElementById('lang-note');
       if (note) {
         note.hidden = l === 'en';
-        if (l !== 'en') note.firstChild.innerHTML = '<span lang="' + l + '">' + esc(LANG_NOTE[l]) + '<a href="tel:08000000000">' + esc(D.helpline) + '</a>.</span> <button type="button" class="btn-link" data-lang="en" lang="' + l + '">' + esc(LANG_BACK[l]) + '</button>';
+        if (l !== 'en') note.firstChild.innerHTML = '<span lang="' + l + '">' + esc(LANG_NOTE[l]) + '</span> <button type="button" class="btn-link" data-lang="en" lang="' + l + '">' + esc(LANG_BACK[l]) + '</button>';
       }
       loadLang(l, function () { if (lang() === l || l === 'en') translatePage(l); });
     }
