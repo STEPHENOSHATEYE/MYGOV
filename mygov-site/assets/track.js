@@ -151,7 +151,7 @@ document.addEventListener('DOMContentLoaded', function () {
     box.setAttribute('data-code', code);
     box.innerHTML = '<h3>Enter the code</h3><p>We’ve sent a 6-number code to ' + esc(CS.maskPhone(app.phone)) + '.</p>' +
       '<p class="demo-note">Demo only: your code is <strong>' + code + '</strong>.</p>' +
-      '<form id="code-form" novalidate><div class="field' + (err ? ' field-error' : '') + '" style="margin-bottom:16px"><label for="tcode">Code</label>' +
+      '<form id="code-form" novalidate><div class="field' + (err ? ' field-error' : '') + '" style="margin-bottom:16px"><label for="tcode" class="visually-hidden">Code</label>' +
       (err ? '<span class="error-message" id="tcode-error" role="alert"><span class="visually-hidden">Error:</span>' + esc(err) + '</span>' : '') +
       '<input class="input code-input" id="tcode" inputmode="numeric" autocomplete="one-time-code" maxlength="6"' + (err ? ' aria-describedby="tcode-error"' : '') + '></div>' +
       '<button class="btn btn-primary" type="submit">Show my details</button></form>';
